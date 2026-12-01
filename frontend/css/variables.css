@@ -1,50 +1,77 @@
 /* =========================================
    ROOTLEARN — DESIGN TOKENS
+   Botanical Lilac Glass (Light) & Midnight Bloom (Dark)
    ========================================= */
 
-:root {
-    /* Light theme: Rich Plum + Warm Cream + Botanical Sage/Terracotta */
-    --color-bg: #FAF7F2;
-    --color-surface: #FFFFFF;
-    --color-surface-warm: #F1ECE4;
-    --color-surface-card-soft: #ECE2E7;
-    --color-decor-soft: #DFECE5;
+:root,
+[data-theme="light"] {
+    color-scheme: light;
 
-    --color-primary: #633B52;
-    --color-primary-dark: #48283B;
-    --color-accent: #C76D52;
-    --color-accent-hover: #AE593F;
-    --color-accent-soft: #EBD7D3;
-    --color-botanical: #2F5E4E;
-    --color-botanical-soft: #E1EFE9;
+    /* Core Surfaces */
+    --color-bg: #F8F4F8;
+    --color-bg-deep: #EFE8F2;
+    --color-surface: rgba(255, 255, 255, 0.76);
+    --color-surface-solid: #FFFFFF;
+    --color-surface-warm: rgba(246, 239, 248, 0.72);
+    --color-surface-card-soft: rgba(241, 231, 246, 0.76);
+    --color-decor-soft: rgba(214, 226, 213, 0.65);
+    --color-sidebar-bg: rgba(245, 237, 247, 0.74);
+
+    /* Brand & Botanical Accents */
+    --color-primary: #6D4B80;
+    --color-primary-mid: #8D68A2;
+    --color-primary-dark: #543566;
+    --color-primary-gradient: linear-gradient(135deg, #9C78B2 0%, #734F88 100%);
+    --color-primary-gradient-hover: linear-gradient(135deg, #8E68A5 0%, #613E75 100%);
+
+    --color-accent: #8F6AA3;
+    --color-accent-hover: #745189;
+    --color-accent-soft: rgba(169, 134, 191, 0.22);
+
+    --color-botanical: #5F7A61;
+    --color-botanical-soft: rgba(154, 181, 152, 0.24);
+    --color-rose: #DFD0E6;
+    --color-rose-soft: rgba(227, 210, 235, 0.52);
+
     --color-on-primary: #FFFFFF;
     --color-on-accent: #FFFFFF;
 
-    --color-header-bg: rgba(250, 247, 242, 0.94);
-    --color-border: #E9E0D7;
-    --color-border-strong: #D5C8BC;
+    /* Chrome & Borders */
+    --color-header-bg: rgba(250, 246, 251, 0.78);
+    --color-border: rgba(145, 114, 163, 0.16);
+    --color-border-strong: rgba(145, 114, 163, 0.28);
+    --glass-border: rgba(255, 255, 255, 0.86);
 
-    /* Text */
-    --color-text: #28242B;
-    --color-text-muted: #766D68;
-    --color-step-num: #B4A69B;
+    /* Typography Colors */
+    --color-text: #2C2033;
+    --color-text-muted: #6E5F78;
+    --color-text-subtle: #94849D;
+    --color-step-num: #B0A0B9;
 
-    /* Status colours */
-    --color-success: #3E7358;
-    --color-success-soft: #E3EFE8;
-    --color-warning: #A66B32;
-    --color-danger: #B64A4A;
+    /* Status Colours */
+    --color-success: #4F785A;
+    --color-success-soft: rgba(125, 173, 137, 0.2);
+    --color-warning: #A36C45;
+    --color-warning-soft: rgba(214, 155, 108, 0.2);
+    --color-danger: #B2525E;
+    --color-danger-soft: rgba(196, 102, 115, 0.16);
 
-    /* Approach section */
-    --color-approach-bg: #533045;
+    /* Approach / Highlighted Dark Banner */
+    --color-approach-bg: linear-gradient(135deg, #57386A 0%, #3E264D 100%);
     --color-approach-text: #FFFFFF;
-    --color-approach-muted: rgba(255, 255, 255, 0.8);
-    --color-approach-accent: #A9DFC7;
-    --color-approach-border: rgba(255, 255, 255, 0.3);
+    --color-approach-muted: rgba(255, 255, 255, 0.82);
+    --color-approach-accent: #D7C1E6;
+    --color-approach-border: rgba(255, 255, 255, 0.26);
+
+    /* Ambient Wave Colours */
+    --wave-lavender: rgba(195, 163, 214, 0.34);
+    --wave-lilac: rgba(218, 195, 232, 0.38);
+    --wave-sage: rgba(178, 196, 176, 0.26);
+    --wave-blush: rgba(235, 212, 224, 0.32);
 
     /* Typography */
     --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
-    --font-body: "DM Sans", "Segoe UI", Arial, sans-serif;
+    --font-body: "Plus Jakarta Sans", "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
 
     /* Spacing */
     --space-1: 0.25rem;
@@ -57,65 +84,92 @@
     --space-8: 4rem;
 
     /* Corners */
-    --radius-sm: 8px;
-    --radius-md: 16px;
+    --radius-sm: 12px;
+    --radius-md: 18px;
     --radius-lg: 24px;
+    --radius-xl: 28px;
     --radius-pill: 999px;
 
-    /* Shadows */
-    --shadow-soft: 0 8px 30px rgba(40, 36, 43, 0.06);
-    --shadow-hover: 0 14px 36px rgba(40, 36, 43, 0.10);
-    --shadow-hero: 0 24px 70px rgba(40, 36, 43, 0.11);
+    /* Shadows & Blur */
+    --glass-blur: blur(20px);
+    --shadow-soft: 0 10px 32px rgba(84, 54, 104, 0.06), 0 2px 8px rgba(84, 54, 104, 0.03);
+    --shadow-hover: 0 16px 40px rgba(84, 54, 104, 0.11), 0 4px 12px rgba(84, 54, 104, 0.05);
+    --shadow-hero: 0 24px 64px rgba(84, 54, 104, 0.12);
+    --shadow-btn: 0 8px 22px rgba(115, 79, 136, 0.26);
 
     /* Layout */
-    --container-width: 1180px;
+    --container-width: 1200px;
 
     /* Motion */
-    --transition-fast: 180ms ease;
+    --transition-fast: 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="dark"] {
-    /* Dark theme: Sage Obsidian */
-    --color-bg: #0D110F;
-    --color-surface: #151C18;
-    --color-surface-warm: #111714;
-    --color-surface-card-soft: #1A241E;
-    --color-decor-soft: #1C2B24;
+    color-scheme: dark;
 
-    --color-primary: #7AD6AC;
-    --color-primary-dark: #96E4C0;
-    --color-accent: #E59B5E;
-    --color-accent-hover: #F0AF7A;
-    --color-accent-soft: rgba(122, 214, 172, 0.15);
-    --color-botanical: #7AD6AC;
-    --color-botanical-soft: rgba(122, 214, 172, 0.14);
-    --color-on-primary: #09110D;
-    --color-on-accent: #140D07;
+    /* Midnight Bloom: Deep Plum Obsidian + Glowing Lilac + Muted Sage */
+    --color-bg: #120E18;
+    --color-bg-deep: #0B0810;
+    --color-surface: rgba(30, 23, 41, 0.72);
+    --color-surface-solid: #1E1729;
+    --color-surface-warm: rgba(38, 29, 52, 0.72);
+    --color-surface-card-soft: rgba(46, 35, 62, 0.75);
+    --color-decor-soft: rgba(94, 128, 106, 0.2);
+    --color-sidebar-bg: rgba(21, 16, 30, 0.80);
 
-    --color-header-bg: rgba(13, 17, 15, 0.92);
-    --color-border: #243029;
-    --color-border-strong: #33433A;
+    --color-primary: #CFA7E8;
+    --color-primary-mid: #B586D4;
+    --color-primary-dark: #E3C7F5;
+    --color-primary-gradient: linear-gradient(135deg, #B585D4 0%, #8356A4 100%);
+    --color-primary-gradient-hover: linear-gradient(135deg, #C497E2 0%, #9466B7 100%);
+
+    --color-accent: #C79BE2;
+    --color-accent-hover: #DAB6F0;
+    --color-accent-soft: rgba(190, 142, 224, 0.16);
+
+    --color-botanical: #8FC4A0;
+    --color-botanical-soft: rgba(143, 196, 160, 0.15);
+    --color-rose: rgba(182, 140, 212, 0.22);
+    --color-rose-soft: rgba(164, 122, 196, 0.14);
+
+    --color-on-primary: #FFFFFF;
+    --color-on-accent: #180F22;
+
+    --color-header-bg: rgba(18, 14, 24, 0.78);
+    --color-border: rgba(204, 174, 228, 0.13);
+    --color-border-strong: rgba(204, 174, 228, 0.25);
+    --glass-border: rgba(216, 188, 238, 0.14);
 
     /* Text */
-    --color-text: #F0F5F2;
-    --color-text-muted: #9EB0A6;
-    --color-step-num: #63756B;
+    --color-text: #F4EEF8;
+    --color-text-muted: #B6A5C4;
+    --color-text-subtle: #897799;
+    --color-step-num: #6B5B7A;
 
-    /* Status colours */
-    --color-success: #70D4A4;
-    --color-success-soft: rgba(112, 212, 164, 0.16);
-    --color-warning: #E59B5E;
-    --color-danger: #EB7A7A;
+    /* Status Colours */
+    --color-success: #89CCA0;
+    --color-success-soft: rgba(137, 204, 160, 0.15);
+    --color-warning: #E8AD7A;
+    --color-warning-soft: rgba(232, 173, 122, 0.16);
+    --color-danger: #EE8894;
+    --color-danger-soft: rgba(238, 136, 148, 0.16);
 
-    /* Approach section */
-    --color-approach-bg: #111815;
-    --color-approach-text: #F0F5F2;
-    --color-approach-muted: rgba(240, 245, 242, 0.78);
-    --color-approach-accent: #7AD6AC;
-    --color-approach-border: rgba(122, 214, 172, 0.3);
+    /* Approach Banner */
+    --color-approach-bg: linear-gradient(135deg, #271B36 0%, #191124 100%);
+    --color-approach-text: #F4EEF8;
+    --color-approach-muted: rgba(244, 238, 248, 0.8);
+    --color-approach-accent: #D7B4F0;
+    --color-approach-border: rgba(215, 180, 240, 0.25);
+
+    /* Ambient Wave Colours */
+    --wave-lavender: rgba(154, 108, 196, 0.18);
+    --wave-lilac: rgba(124, 86, 168, 0.16);
+    --wave-sage: rgba(102, 148, 122, 0.12);
+    --wave-blush: rgba(182, 114, 164, 0.12);
 
     /* Shadows */
-    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
-    --shadow-hover: 0 16px 38px rgba(0, 0, 0, 0.5);
-    --shadow-hero: 0 24px 70px rgba(0, 0, 0, 0.55);
+    --shadow-soft: 0 12px 34px rgba(0, 0, 0, 0.36), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+    --shadow-hover: 0 18px 42px rgba(0, 0, 0, 0.52);
+    --shadow-hero: 0 26px 70px rgba(0, 0, 0, 0.58);
+    --shadow-btn: 0 8px 24px rgba(131, 86, 164, 0.36);
 }

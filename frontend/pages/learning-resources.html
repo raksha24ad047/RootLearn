@@ -3,60 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8F4F8">
 
     <title>Learning Library | RootLearn</title>
 
+    <script src="../js/theme.js"></script>
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/learning-resources.css">
     <link rel="stylesheet" href="../css/theme-pages.css">
-
-    <style>
-        .library-subject-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            align-items: center;
-            justify-content: center;
-            margin-top: 14px;
-        }
-        .library-subject-select {
-            padding: 10px 14px;
-            border: 1px solid var(--color-border);
-            border-radius: 10px;
-            background: #fff;
-            font-size: 0.95rem;
-            min-width: 220px;
-        }
-        .resource-card {
-            background: #fff;
-            border: 1px solid var(--color-border);
-            border-radius: 14px;
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .resource-card a {
-            font-weight: 600;
-            text-decoration: none;
-        }
-    </style>
 </head>
 
 <body class="learning-library-page">
 
     <header class="library-header">
         <a href="/dashboard" class="library-brand" id="libBrandLink">
-            <span class="brand-mark">r.</span>
+            <span class="brand-mark is-svg" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 10C14 10 10.5 6.5 5 7.2V20.5C10.5 19.8 14 23 14 23C14 23 17.5 19.8 23 20.5V7.2C17.5 6.5 14 10 14 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity="0.14"/>
+                    <path d="M14 10V23" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    <path d="M14 8.5C14 5.8 16.5 4 19 4.5C18.5 7 16.3 8.5 14 8.5Z" fill="var(--color-botanical)"/>
+                    <path d="M14 9C14 6.4 11.7 4.6 9.3 5C9.8 7.5 11.8 9 14 9Z" fill="currentColor"/>
+                </svg>
+            </span>
             <span>RootLearn</span>
         </a>
 
-        <nav class="library-nav" aria-label="Main navigation">
-            <a href="/dashboard" id="libDashboardLink">Dashboard</a>
-            <a href="/prerequisite-map" id="libMapLink">Topic map</a>
-            <a href="/retest" id="libRetestLink">Retest</a>
-        </nav>
+        <div class="header-right-actions">
+            <nav class="library-nav" aria-label="Main navigation">
+                <a href="/dashboard" id="libDashboardLink">Dashboard</a>
+                <a href="/prerequisite-map" id="libMapLink">Topic map</a>
+                <a href="/retest" id="libRetestLink">Retest</a>
+            </nav>
+
+            <button
+                type="button"
+                id="themeToggleBtn"
+                class="theme-pill-toggle"
+                aria-label="Toggle light and dark theme"
+                aria-pressed="false"
+            >
+                <span class="theme-pill-option" data-mode="light" aria-hidden="true">☀</span>
+                <span class="theme-pill-option" data-mode="dark" aria-hidden="true">☾</span>
+            </button>
+        </div>
     </header>
 
     <main class="library-main">
@@ -95,7 +85,7 @@
 
             <div class="library-section-heading">
                 <div>
-                    <p class="library-eyebrow">EXPLORE & DISCOVER</p>
+                    <p class="library-eyebrow">EXPLORE &amp; DISCOVER</p>
                     <h2>Your learning library</h2>
                 </div>
 
@@ -124,7 +114,7 @@
         </section>
 
         <section class="library-note">
-            <span class="library-note-icon" aria-hidden="true">✳</span>
+            <span class="library-note-icon" aria-hidden="true">✦</span>
             <div>
                 <h2>Learning is a process, not a race.</h2>
                 <p>
@@ -160,10 +150,10 @@
 
         function escapeHtml(text) {
             return String(text ?? "")
-                .replace(/&/g, "&")
-                .replace(/</g, "<")
-                .replace(/>/g, ">")
-                .replace(/"/g, '"');
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
         }
 
         function syncNavAndUrl() {
@@ -308,6 +298,5 @@
             await loadResources();
         })();
     </script>
-<script src="../js/theme.js"></script>
 </body>
 </html>

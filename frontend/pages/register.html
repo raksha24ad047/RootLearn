@@ -2,18 +2,16 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta
-        name="description"
-        content="Create your RootLearn account and begin your personalized learning journey."
-    >
+    <meta name="description" content="Create your RootLearn account and begin your personalized learning journey.">
+    <meta name="theme-color" content="#F8F4F8">
 
     <title>Create Account | RootLearn</title>
 
+    <script src="../js/theme.js"></script>
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/theme-pages.css">
 
     <style>
         .auth-page {
@@ -29,8 +27,8 @@
             justify-content: space-between;
             padding: 42px clamp(28px, 5vw, 76px);
             overflow: hidden;
-            background: var(--color-primary);
-            color: var(--color-on-primary);
+            background: var(--color-approach-bg);
+            color: var(--color-approach-text);
         }
 
         .auth-story::before {
@@ -48,14 +46,15 @@
         }
 
         .auth-story .brand {
-            color: var(--color-on-primary);
+            color: var(--color-approach-text);
             position: relative;
             z-index: 1;
         }
 
-        .auth-story .brand-mark {
-            background: var(--color-accent);
-            color: var(--color-on-accent);
+        .auth-story .brand-mark.is-svg {
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.25);
         }
 
         .story-content {
@@ -80,31 +79,32 @@
             content: "";
             width: 22px;
             height: 2px;
-            background: var(--color-accent);
+            background: var(--color-approach-accent);
         }
 
         .story-content h1 {
             margin-top: 24px;
             margin-bottom: 22px;
             color: var(--color-approach-text);
-            font-size: clamp(2.6rem, 4.2vw, 4.2rem);
+            font-size: clamp(2.5rem, 4.2vw, 4rem);
         }
 
         .story-content h1 em {
             color: var(--color-approach-accent);
+            font-style: italic;
             font-weight: 500;
         }
 
         .story-content > p {
             color: var(--color-approach-muted);
             font-size: 1rem;
-            line-height: 1.9;
+            line-height: 1.85;
         }
 
         .story-points {
             display: grid;
             gap: 16px;
-            margin-top: 36px;
+            margin-top: 34px;
         }
 
         .story-point {
@@ -112,17 +112,18 @@
             align-items: center;
             gap: 12px;
             color: var(--color-approach-text);
-            font-size: 0.9rem;
+            font-size: 0.92rem;
         }
 
         .story-point span {
             display: grid;
             place-items: center;
-            width: 32px;
-            height: 32px;
+            width: 34px;
+            height: 34px;
             flex-shrink: 0;
             border: 1px solid var(--color-approach-border);
-            border-radius: 10px;
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.08);
             color: var(--color-approach-accent);
         }
 
@@ -130,7 +131,7 @@
             position: relative;
             z-index: 1;
             color: var(--color-approach-muted);
-            font-size: 0.8rem;
+            font-size: 0.82rem;
         }
 
         .auth-form-side {
@@ -139,39 +140,45 @@
             justify-content: center;
             align-items: center;
             padding: 36px 24px 48px;
-            background: var(--color-bg);
         }
 
         .auth-top-bar {
-            width: min(100%, 440px);
+            width: min(100%, 460px);
             display: flex;
             justify-content: flex-end;
             margin-bottom: 18px;
         }
 
         .auth-form-container {
-            width: min(100%, 440px);
+            width: min(100%, 460px);
+            padding: 36px 34px;
+            border-radius: 26px;
+            background: var(--color-surface);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-hero);
         }
 
         .mobile-brand {
             display: none;
-            margin-bottom: 32px;
+            margin-bottom: 28px;
         }
 
         .auth-heading {
-            margin-bottom: 12px;
-            font-size: clamp(2.2rem, 4vw, 3rem);
+            margin-bottom: 10px;
+            font-size: clamp(2.1rem, 3.8vw, 2.8rem);
         }
 
         .auth-subtitle {
-            margin-bottom: 32px;
-            line-height: 1.8;
+            margin-bottom: 28px;
+            line-height: 1.75;
             font-size: 0.94rem;
         }
 
         .auth-form {
             display: grid;
-            gap: 19px;
+            gap: 18px;
         }
 
         .form-field {
@@ -187,17 +194,13 @@
 
         .form-field input {
             width: 100%;
-            min-height: 50px;
+            min-height: 48px;
             padding: 12px 15px;
-            border: 1px solid var(--color-border);
-            border-radius: 12px;
-            background: var(--color-surface);
+            border: 1px solid var(--color-border-strong);
+            border-radius: 14px;
+            background: var(--color-surface-solid);
             color: var(--color-text);
             outline: none;
-            transition:
-                border-color var(--transition-fast),
-                box-shadow var(--transition-fast),
-                background var(--transition-fast);
         }
 
         .form-field input:focus {
@@ -240,10 +243,11 @@
             display: none;
             padding: 12px 14px;
             border: 1px solid var(--color-danger);
-            border-radius: 10px;
-            background: var(--color-accent-soft);
+            border-radius: 12px;
+            background: var(--color-danger-soft);
             color: var(--color-danger);
             font-size: 0.84rem;
+            margin-bottom: 14px;
         }
 
         .form-error.visible {
@@ -254,10 +258,11 @@
             display: none;
             padding: 13px 15px;
             border: 1px solid var(--color-success);
-            border-radius: 10px;
+            border-radius: 12px;
             background: var(--color-success-soft);
             color: var(--color-success);
             font-size: 0.86rem;
+            margin-bottom: 14px;
         }
 
         .form-success.visible {
@@ -266,12 +271,12 @@
 
         .auth-submit {
             width: 100%;
-            min-height: 52px;
-            margin-top: 4px;
+            min-height: 50px;
+            margin-top: 6px;
         }
 
         .auth-switch {
-            margin-top: 27px;
+            margin-top: 24px;
             text-align: center;
             font-size: 0.9rem;
         }
@@ -286,10 +291,12 @@
         }
 
         .privacy-note {
-            margin-top: 25px;
+            margin-top: 18px;
+            margin-bottom: 0;
             text-align: center;
             font-size: 0.76rem;
-            line-height: 1.8;
+            line-height: 1.7;
+            color: var(--color-text-subtle);
         }
 
         @media (max-width: 850px) {
@@ -303,7 +310,11 @@
 
             .auth-form-side {
                 min-height: 100vh;
-                padding: 28px 22px 38px;
+                padding: 28px 18px 38px;
+            }
+
+            .auth-form-container {
+                padding: 28px 22px;
             }
 
             .mobile-brand {
@@ -320,8 +331,15 @@
         <section class="auth-story" aria-label="About RootLearn">
 
             <a href="../index.html" class="brand">
-                <span class="brand-mark" aria-hidden="true">R</span>
-                <span>rootlearn</span>
+                <span class="brand-mark is-svg" aria-hidden="true">
+                    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 10C14 10 10.5 6.5 5 7.2V20.5C10.5 19.8 14 23 14 23C14 23 17.5 19.8 23 20.5V7.2C17.5 6.5 14 10 14 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity="0.14"/>
+                        <path d="M14 10V23" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                        <path d="M14 8.5C14 5.8 16.5 4 19 4.5C18.5 7 16.3 8.5 14 8.5Z" fill="var(--color-botanical)"/>
+                        <path d="M14 9C14 6.4 11.7 4.6 9.3 5C9.8 7.5 11.8 9 14 9Z" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span>RootLearn</span>
             </a>
 
             <div class="story-content">
@@ -349,7 +367,7 @@
                     </div>
 
                     <div class="story-point">
-                        <span aria-hidden="true">✳</span>
+                        <span aria-hidden="true">✦</span>
                         Explore relevant learning resources
                     </div>
 
@@ -368,27 +386,33 @@
 
         </section>
 
-
         <section class="auth-form-side">
 
             <div class="auth-top-bar">
                 <button
                     type="button"
                     id="themeToggleBtn"
-                    class="theme-toggle"
+                    class="theme-pill-toggle"
                     aria-label="Toggle light and dark theme"
                     aria-pressed="false"
                 >
-                    <span id="themeToggleIcon" aria-hidden="true">☾</span>
-                    <span id="themeToggleText">Dark</span>
+                    <span class="theme-pill-option" data-mode="light" aria-hidden="true">☀</span>
+                    <span class="theme-pill-option" data-mode="dark" aria-hidden="true">☾</span>
                 </button>
             </div>
 
             <div class="auth-form-container">
 
                 <a href="../index.html" class="brand mobile-brand">
-                    <span class="brand-mark" aria-hidden="true">R</span>
-                    <span>rootlearn</span>
+                    <span class="brand-mark is-svg" aria-hidden="true">
+                        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 10C14 10 10.5 6.5 5 7.2V20.5C10.5 19.8 14 23 14 23C14 23 17.5 19.8 23 20.5V7.2C17.5 6.5 14 10 14 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity="0.14"/>
+                            <path d="M14 10V23" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                            <path d="M14 8.5C14 5.8 16.5 4 19 4.5C18.5 7 16.3 8.5 14 8.5Z" fill="var(--color-botanical)"/>
+                            <path d="M14 9C14 6.4 11.7 4.6 9.3 5C9.8 7.5 11.8 9 14 9Z" fill="currentColor"/>
+                        </svg>
+                    </span>
+                    <span>RootLearn</span>
                 </a>
 
                 <span class="eyebrow">Create your account</span>
@@ -433,7 +457,6 @@
                         >
                     </div>
 
-
                     <div class="form-field">
                         <label for="email">Email address</label>
 
@@ -447,7 +470,6 @@
                             required
                         >
                     </div>
-
 
                     <div class="form-field">
                         <label for="password">Create password</label>
@@ -482,7 +504,6 @@
                         </span>
                     </div>
 
-
                     <div class="form-field">
                         <label for="confirm-password">
                             Confirm password
@@ -513,7 +534,6 @@
                         </div>
                     </div>
 
-
                     <button
                         class="button button-primary auth-submit"
                         type="submit"
@@ -523,16 +543,13 @@
 
                 </form>
 
-
                 <p class="auth-switch">
                     Already have an account?
                     <a href="login.html">Log in</a>
                 </p>
 
                 <p class="privacy-note">
-                    This is the frontend prototype. Account creation
-                    will be connected to secure server-side
-                    authentication in a later stage.
+                    Secured with your RootLearn student account and SQLite database.
                 </p>
 
             </div>
@@ -638,8 +655,6 @@
             }
         });
     </script>
-
-    <script src="../js/theme.js"></script>
 
 </body>
 </html>

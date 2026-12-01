@@ -3,40 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8F4F8">
 
     <title>Prerequisite Map | RootLearn</title>
 
+    <script src="../js/theme.js"></script>
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/prerequisite-map.css">
     <link rel="stylesheet" href="../css/theme-pages.css">
 
     <script src="https://cdn.jsdelivr.net/npm/vis-network/standalone/umd/vis-network.min.js"></script>
-    <style>
-        .map-subject-select {
-            padding: 9px 12px;
-            border: 1px solid var(--color-border);
-            border-radius: 10px;
-            background: #fff;
-            font-size: 0.92rem;
-        }
-    </style>
 </head>
 
 <body class="prerequisite-page">
 
     <header class="prerequisite-header">
         <a href="/dashboard" class="brand" id="mapBrandLink">
-            <span class="brand-mark">R</span>
+            <span class="brand-mark is-svg" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 10C14 10 10.5 6.5 5 7.2V20.5C10.5 19.8 14 23 14 23C14 23 17.5 19.8 23 20.5V7.2C17.5 6.5 14 10 14 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity="0.14"/>
+                    <path d="M14 10V23" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    <path d="M14 8.5C14 5.8 16.5 4 19 4.5C18.5 7 16.3 8.5 14 8.5Z" fill="var(--color-botanical)"/>
+                    <path d="M14 9C14 6.4 11.7 4.6 9.3 5C9.8 7.5 11.8 9 14 9Z" fill="currentColor"/>
+                </svg>
+            </span>
             <span>RootLearn</span>
         </a>
 
-        <nav class="prerequisite-nav">
-            <a href="/dashboard" id="mapDashboardLink">Dashboard</a>
-            <a href="/learning-resources" id="mapResourcesLink">Resources</a>
-            <a href="/retest" id="mapRetestLink">Retest</a>
-            <a href="/prerequisite-map" class="active">Prerequisite Map</a>
-        </nav>
+        <div class="header-right-actions">
+            <nav class="prerequisite-nav">
+                <a href="/dashboard" id="mapDashboardLink">Dashboard</a>
+                <a href="/learning-resources" id="mapResourcesLink">Resources</a>
+                <a href="/retest" id="mapRetestLink">Retest</a>
+                <a href="/prerequisite-map" class="active">Prerequisite Map</a>
+            </nav>
+
+            <button
+                type="button"
+                id="themeToggleBtn"
+                class="theme-pill-toggle"
+                aria-label="Toggle light and dark theme"
+                aria-pressed="false"
+            >
+                <span class="theme-pill-option" data-mode="light" aria-hidden="true">☀</span>
+                <span class="theme-pill-option" data-mode="dark" aria-hidden="true">☾</span>
+            </button>
+        </div>
     </header>
 
     <main class="prerequisite-main">
@@ -135,7 +148,7 @@
                 <span class="eyebrow">TOPIC EXPLORER</span>
 
                 <div class="detail-placeholder" id="detailPlaceholder">
-                    <div class="placeholder-icon">✳</div>
+                    <div class="placeholder-icon">✦</div>
 
                     <h2>Your next discovery</h2>
 
@@ -204,10 +217,10 @@
 
         function escapeHtml(text) {
             return String(text ?? "")
-                .replace(/&/g, "&")
-                .replace(/</g, "<")
-                .replace(/>/g, ">")
-                .replace(/"/g, '"');
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
         }
 
         function syncNavAndUrl() {
@@ -278,19 +291,33 @@
 
             document.getElementById("topicCount").textContent = `${filtered.length} topics`;
 
+            const isDark = document.documentElement.getAttribute("data-theme") === "dark";
             const visibleIds = new Set(filtered.map((t) => Number(t.id)));
             const nodes = new vis.DataSet(
                 filtered.map((t) => {
                     const isInter = (t.difficulty_level || "").toLowerCase() === "intermediate" ||
                         (t.difficulty_level || "").toLowerCase() === "advanced";
+                    const color = isDark
+                        ? (isInter
+                            ? { background: "#352447", border: "#B585D4", highlight: { background: "#46305E", border: "#CFA7E8" } }
+                            : { background: "#1E332A", border: "#76B890", highlight: { background: "#29463A", border: "#8FC4A0" } })
+                        : (isInter
+                            ? { background: "#EFE3F5", border: "#734F88", highlight: { background: "#E5D2F0", border: "#543566" } }
+                            : { background: "#E6EFE5", border: "#5F7A61", highlight: { background: "#D7E6D5", border: "#48614A" } });
+
                     return {
                         id: t.id,
                         label: t.name,
-                        color: isInter
-                            ? { background: "#f4ebe1", border: "#6b3e26" }
-                            : { background: "#e8f3ee", border: "#2b6e4e" },
+                        color,
+                        font: {
+                            color: isDark ? "#F4EEF8" : "#2C2033",
+                            face: "Plus Jakarta Sans, Segoe UI, sans-serif",
+                            size: 14,
+                        },
                         shape: "box",
-                        margin: 10,
+                        borderWidth: 1.5,
+                        shapeProperties: { borderRadius: 12 },
+                        margin: 12,
                     };
                 })
             );
@@ -303,6 +330,11 @@
                             from: pid,
                             to: t.id,
                             arrows: "to",
+                            color: {
+                                color: isDark ? "#8E6BA8" : "#A282B8",
+                                highlight: isDark ? "#CFA7E8" : "#6D4B80",
+                            },
+                            width: 1.6,
                         });
                     }
                 });
@@ -385,11 +417,14 @@
             if (network) network.fit();
         });
 
+        window.addEventListener("rootlearn:themechange", () => {
+            renderGraph(searchInput.value);
+        });
+
         (async function init() {
             await loadSubjects();
             await loadMap();
         })();
     </script>
-<script src="../js/theme.js"></script>
 </body>
 </html>

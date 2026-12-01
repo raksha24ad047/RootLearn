@@ -4,63 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Your personalized RootLearn student dashboard.">
-    <title>Student Dashboard | RootLearn</title>
+    <meta name="theme-color" content="#F8F4F8">
+    <title>Dashboard | RootLearn</title>
 
+    <script src="../js/theme.js"></script>
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/theme-pages.css">
-
-    <style>
-        .subject-toolbar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 20px;
-        }
-        .subject-filter-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            align-items: center;
-        }
-        .subject-select {
-            padding: 10px 14px;
-            border: 1px solid var(--color-border);
-            border-radius: 10px;
-            background: #fff;
-            font-size: 0.95rem;
-            min-width: 220px;
-        }
-        .generate-subject-card {
-            background: #fff;
-            border: 1px solid var(--color-border);
-            border-radius: 16px;
-            padding: 24px;
-            margin-bottom: 24px;
-        }
-        .generate-subject-form {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px;
-            margin-top: 14px;
-        }
-        .generate-subject-input {
-            padding: 11px 14px;
-            border: 1px solid var(--color-border);
-            border-radius: 10px;
-            font-size: 0.95rem;
-            background: #faf7f2;
-        }
-        .generate-status {
-            margin-top: 12px;
-            font-size: 0.92rem;
-            color: var(--color-primary);
-            min-height: 20px;
-        }
-    </style>
 </head>
 
 <body class="dashboard-body">
@@ -71,61 +22,83 @@
         <aside class="dashboard-sidebar" id="dashboardSidebar">
 
             <a href="../index.html" class="dashboard-brand">
-                <span class="brand-mark">R</span>
+                <span class="brand-mark is-svg" aria-hidden="true">
+                    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 10C14 10 10.5 6.5 5 7.2V20.5C10.5 19.8 14 23 14 23C14 23 17.5 19.8 23 20.5V7.2C17.5 6.5 14 10 14 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity="0.14"/>
+                        <path d="M14 10V23" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                        <path d="M14 8.5C14 5.8 16.5 4 19 4.5C18.5 7 16.3 8.5 14 8.5Z" fill="var(--color-botanical)"/>
+                        <path d="M14 9C14 6.4 11.7 4.6 9.3 5C9.8 7.5 11.8 9 14 9Z" fill="currentColor"/>
+                    </svg>
+                </span>
                 <span>
                     <strong>RootLearn</strong>
-                    <small>Learn from the roots</small>
                 </span>
             </a>
 
-            <div class="sidebar-label">WORKSPACE</div>
-
             <nav class="sidebar-navigation" aria-label="Dashboard navigation">
 
-                <a href="#overview" class="sidebar-link active">
-                    <span class="sidebar-icon">⌂</span>
-                    <span>Overview</span>
+                <a href="#overview" class="sidebar-link active" data-view-target="overview">
+                    <span class="sidebar-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.172 3 10.672V20a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1v-9.328l-9-7.5Z"/></svg>
+                    </span>
+                    <span>Dashboard</span>
                 </a>
 
-                <a href="#generate-subject-section" class="sidebar-link">
-                    <span class="sidebar-icon">✦</span>
-                    <span>Add subject</span>
+                <a href="/diagnostic" class="sidebar-link" data-subject-link="/diagnostic">
+                    <span class="sidebar-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+                    </span>
+                    <span>Diagnostic Test</span>
                 </a>
 
-                <a href="#learning-path" class="sidebar-link">
-                    <span class="sidebar-icon">▤</span>
-                    <span>My learning path</span>
-                </a>
-
-                <a href="#learning-gaps" class="sidebar-link">
-                    <span class="sidebar-icon">◎</span>
-                    <span>Learning gaps</span>
+                <a href="#learning-gaps" class="sidebar-link" data-view-target="gaps">
+                    <span class="sidebar-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.5 11 15.5 6.5M8.5 13l7 4.5"/></svg>
+                    </span>
+                    <span>Learning Gap</span>
                     <span class="sidebar-count" id="sidebarGapsCount">0</span>
                 </a>
 
-                <a href="#progress" class="sidebar-link">
-                    <span class="sidebar-icon">↗</span>
-                    <span>My progress</span>
+                <a href="#learning-path" class="sidebar-link" data-view-target="learning-path">
+                    <span class="sidebar-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 7.5C12 9.5 12 14.5 15.5 16.5"/></svg>
+                    </span>
+                    <span>Learning Path</span>
                 </a>
 
-                <a href="#recent-activity" class="sidebar-link">
-                    <span class="sidebar-icon">◷</span>
-                    <span>Recent activity</span>
+                <a href="/learning-resources" class="sidebar-link" data-subject-link="/learning-resources">
+                    <span class="sidebar-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6s3-2 10-2 10 2 10 2v13s-3-1.5-10-1.5S2 19 2 19V6Z"/><path d="M12 4v13.5"/></svg>
+                    </span>
+                    <span>Resources</span>
                 </a>
 
-                <a href="/retest" class="sidebar-link">
-                    <span class="sidebar-icon">↻</span>
-                    <span>Retest</span>
+                <a href="#progress" class="sidebar-link" data-view-target="progress">
+                    <span class="sidebar-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="13" width="4" height="7" rx="1"/><rect x="10" y="9" width="4" height="11" rx="1"/><rect x="16" y="4" width="4" height="16" rx="1"/></svg>
+                    </span>
+                    <span>Progress</span>
                 </a>
 
-                <a href="/prerequisite-map" class="sidebar-link">
-                    <span class="sidebar-icon">⌘</span>
+                <a href="/prerequisite-map" class="sidebar-link" data-subject-link="/prerequisite-map">
+                    <span class="sidebar-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.5 7 6.5 15.8M13.5 7l4 8.8M7.5 18h9"/></svg>
+                    </span>
                     <span>Prerequisites</span>
                 </a>
 
-                <a href="/learning-resources" class="sidebar-link">
-                    <span class="sidebar-icon">✧</span>
-                    <span>Resources</span>
+                <a href="/retest" class="sidebar-link" data-subject-link="/retest">
+                    <span class="sidebar-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+                    </span>
+                    <span>Retest</span>
+                </a>
+
+                <a href="#add-subject" class="sidebar-link" data-view-target="add-subject">
+                    <span class="sidebar-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                    </span>
+                    <span>Add Subject</span>
                 </a>
 
             </nav>
@@ -133,15 +106,11 @@
             <div class="sidebar-bottom">
 
                 <div class="sidebar-help-card">
-                    <span class="help-icon">✳</span>
-                    <h3>Small steps matter.</h3>
-                    <p>
-                        Every concept you strengthen brings you
-                        closer to your learning goals.
-                    </p>
-                    <a href="/retest">
-                        Ready for a retest? →
-                    </a>
+                    <div class="help-title"><span>✦</span> Keep going!</div>
+                    <p>You're doing amazing ♡</p>
+                    <div class="sidebar-progress-track">
+                        <span class="sidebar-progress-fill" id="sidebarProgressFill" style="width: 18%"></span>
+                    </div>
                 </div>
 
                 <a href="../index.html" class="sidebar-logout" id="logoutLink">
@@ -153,247 +122,328 @@
 
         </aside>
 
-
         <!-- MAIN CONTENT -->
-        <main class="dashboard-main" id="overview">
+        <main class="dashboard-main">
 
             <!-- TOP BAR -->
             <header class="dashboard-topbar">
 
-                <button
-                    type="button"
-                    class="mobile-menu-button"
-                    id="mobileMenuButton"
-                    aria-label="Toggle navigation menu"
-                    aria-expanded="false"
-                    aria-controls="dashboardSidebar"
-                >
-                    ☰
-                </button>
+                <div class="topbar-greeting-wrap">
+                    <button
+                        type="button"
+                        class="mobile-menu-button"
+                        id="mobileMenuButton"
+                        aria-label="Toggle navigation menu"
+                        aria-expanded="false"
+                        aria-controls="dashboardSidebar"
+                    >
+                        ☰
+                    </button>
 
-                <div class="breadcrumb">
-                    Workspace <span>/</span> Overview
+                    <div>
+                        <h2 class="greeting-title" id="greetingHeading">
+                            Hello, Learner! <span class="sparkle" aria-hidden="true">✦</span>
+                        </h2>
+                        <p class="greeting-subtitle" id="welcomeGreeting">
+                            Let's make today count.
+                        </p>
+                    </div>
                 </div>
 
                 <div class="topbar-actions">
-                    <span class="demo-badge" id="accountStatusBadge">
+                    <select id="subjectFilterSelect" class="topbar-subject-select" aria-label="Filter by subject">
+                        <option value="">All subjects</option>
+                    </select>
+
+                    <span class="demo-badge" id="accountStatusBadge" hidden>
                         LIVE ACCOUNT
                     </span>
 
+                    <button
+                        type="button"
+                        id="themeToggleBtn"
+                        class="theme-pill-toggle"
+                        aria-label="Toggle light and dark theme"
+                        aria-pressed="false"
+                    >
+                        <span class="theme-pill-option" data-mode="light" aria-hidden="true">☀</span>
+                        <span class="theme-pill-option" data-mode="dark" aria-hidden="true">☾</span>
+                    </button>
+
                     <div class="student-avatar" id="studentAvatar" aria-label="Student profile">
-                        U
+                        R
                     </div>
                 </div>
 
             </header>
 
+            <!-- ===================================================
+                 VIEW 1: OVERVIEW (CLEAN REFERENCE DASHBOARD)
+                 =================================================== -->
+            <section class="dashboard-view" id="view-overview" data-view="overview">
 
-            <!-- WELCOME -->
-            <section class="welcome-section">
+                <!-- HERO + 4 STAT CARDS -->
+                <div class="bloom-hero-row">
 
-                <div class="welcome-copy">
-                    <div class="eyebrow">
-                        YOUR LEARNING SPACE
+                    <div class="bloom-hero-copy">
+                        <h1>
+                            Your Learning Journey<br>
+                            is in <em>Full Bloom.</em>
+                        </h1>
+                        <p class="bloom-hero-tagline">
+                            Assess &bull; Learn &bull; Retest &bull; Track
+                        </p>
+                        <div class="bloom-hero-actions">
+                            <a href="#learning-path" class="button button-primary" data-view-target="learning-path">
+                                Continue Learning <span aria-hidden="true">→</span>
+                            </a>
+                            <a href="/retest" class="button button-secondary" data-subject-link="/retest">
+                                Take Retest <span aria-hidden="true">↻</span>
+                            </a>
+                        </div>
                     </div>
 
-                    <h1>
-                        Every expert was once
-                        <span>a beginner.</span>
-                    </h1>
+                    <div class="stats-grid">
 
-                    <p id="welcomeGreeting">
-                        Welcome back! Loading your saved progress from RootLearn...
-                    </p>
+                        <article class="stat-card">
+                            <div class="stat-card-top">
+                                <span class="stat-icon green-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6s3-2 10-2 10 2 10 2v13s-3-1.5-10-1.5S2 19 2 19V6Z"/><path d="M12 4v13.5"/></svg>
+                                </span>
+                            </div>
+                            <h3>Topics Covered</h3>
+                            <div class="stat-number">
+                                <span id="topicsStudied">0</span> <small id="topicsTotalLabel">/ 10</small>
+                            </div>
+                            <div class="mini-progress is-botanical">
+                                <span id="topicsCoveredBar" style="width: 15%"></span>
+                            </div>
+                        </article>
 
-                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                        <a href="#learning-path" class="button button-primary">
-                            Continue learning <span aria-hidden="true">↗</span>
-                        </a>
-                        <a href="/retest" class="button button-secondary">
-                            Take a retest <span aria-hidden="true">↻</span>
-                        </a>
+                        <article class="stat-card">
+                            <div class="stat-card-top">
+                                <span class="stat-icon plum-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M18.5 5.5 13 11"/></svg>
+                                </span>
+                            </div>
+                            <h3>Accuracy</h3>
+                            <div class="stat-number">
+                                <span id="overallProgress">0</span><small>%</small>
+                            </div>
+                            <div
+                                class="mini-progress"
+                                role="progressbar"
+                                aria-label="Overall learning progress"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                aria-valuenow="0"
+                                id="overallProgressBar"
+                            >
+                                <span id="overallProgressFill" style="width: 0%"></span>
+                            </div>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-card-top">
+                                <span class="stat-icon rose-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.7 2.4c.3 2.5-.9 4.5-2.5 6.2-1.4 1.5-2.7 3-2.7 5.2a4.5 4.5 0 0 0 9 0c0-2.1-1-3.8-2.2-5.4-.3 1.2-1 2.1-1.9 2.5.4-2.5.5-5.5.3-8.5Z"/></svg>
+                                </span>
+                            </div>
+                            <h3>Tests Done</h3>
+                            <div class="stat-number">
+                                <span id="testsCompleted">0</span> <small>tests</small>
+                            </div>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-card-top">
+                                <span class="stat-icon orange-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="13" width="4" height="7" rx="1"/><rect x="10" y="9" width="4" height="11" rx="1"/><rect x="16" y="4" width="4" height="16" rx="1"/></svg>
+                                </span>
+                            </div>
+                            <h3>Open Gaps</h3>
+                            <div class="stat-number" id="gapsCount">0</div>
+                        </article>
+
                     </div>
+
                 </div>
 
-                <div class="welcome-art" aria-hidden="true">
-                    <div class="art-orbit orbit-one"></div>
-                    <div class="art-orbit orbit-two"></div>
+                <!-- MIDDLE ROW: QUICK ACTIONS & PROGRESS CHART -->
+                <div class="reference-middle-grid">
 
-                    <div class="art-center">
-                        <span>R</span>
+                    <div class="glass-panel">
+                        <div class="panel-header-row">
+                            <div class="panel-title-with-icon">
+                                <span class="title-glyph" aria-hidden="true">✦</span>
+                                <h2>Quick Actions</h2>
+                            </div>
+                            <a href="#learning-path" class="panel-link-muted" data-view-target="learning-path">View All →</a>
+                        </div>
+
+                        <div class="quick-actions-grid">
+                            <a href="/diagnostic" class="quick-action-tile" id="quickDiagnosticLink" data-subject-link="/diagnostic">
+                                <span class="qa-icon-box" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+                                </span>
+                                <span class="qa-label">Take Diagnostic Test</span>
+                                <span class="qa-arrow-btn" aria-hidden="true">→</span>
+                            </a>
+
+                            <a href="/learning-resources" class="quick-action-tile" id="quickResourcesLink" data-subject-link="/learning-resources">
+                                <span class="qa-icon-box" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="8 6 19 12 8 18 8 6"/></svg>
+                                </span>
+                                <span class="qa-label">Explore Resources</span>
+                                <span class="qa-arrow-btn" aria-hidden="true">→</span>
+                            </a>
+
+                            <a href="#learning-path" class="quick-action-tile" id="quickPathLink" data-view-target="learning-path">
+                                <span class="qa-icon-box" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M10.8 7 7 15.8M13.2 7l3.8 8.8"/></svg>
+                                </span>
+                                <span class="qa-label">View Learning Path</span>
+                                <span class="qa-arrow-btn" aria-hidden="true">→</span>
+                            </a>
+                        </div>
                     </div>
 
-                    <div class="art-floating art-book">▤</div>
-                    <div class="art-floating art-sparkle">✳</div>
-                    <div class="art-floating art-check">✓</div>
+                    <div class="glass-panel">
+                        <div class="panel-header-row">
+                            <div class="panel-title-with-icon">
+                                <span class="title-glyph" aria-hidden="true">↗</span>
+                                <h2>Your Progress</h2>
+                            </div>
+                            <a href="#progress" class="panel-link-muted" data-view-target="progress">View Details →</a>
+                        </div>
 
-                    <div class="art-caption">
-                        <strong>One concept at a time.</strong>
-                        <span>Your journey, your pace.</span>
+                        <div class="progress-chart-box">
+                            <svg class="progress-chart-svg" viewBox="0 0 460 155" preserveAspectRatio="none" aria-label="Learning progress curve">
+                                <defs>
+                                    <linearGradient id="progressAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#8F6AA3" stop-opacity="0.34"/>
+                                        <stop offset="100%" stop-color="#8F6AA3" stop-opacity="0.02"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <text x="4" y="24" class="chart-axis-text">100%</text>
+                                <text x="10" y="79" class="chart-axis-text">50%</text>
+                                <text x="16" y="134" class="chart-axis-text">0%</text>
+
+                                <line x1="48" y1="20" x2="446" y2="20" class="chart-grid-line"/>
+                                <line x1="48" y1="75" x2="446" y2="75" class="chart-grid-line"/>
+                                <line x1="48" y1="130" x2="446" y2="130" class="chart-grid-line"/>
+
+                                <path id="progressChartArea" d="M 54 128 C 110 112, 145 78, 185 82 C 228 86, 260 95, 305 78 C 348 61, 392 52, 434 62 L 434 130 L 54 130 Z" fill="url(#progressAreaGrad)"/>
+                                <path id="progressChartLine" d="M 54 128 C 110 112, 145 78, 185 82 C 228 86, 260 95, 305 78 C 348 61, 392 52, 434 62" fill="none" stroke="var(--color-primary)" stroke-width="2.5" stroke-linecap="round"/>
+
+                                <g id="progressChartDots">
+                                    <circle cx="54" cy="128" r="4" fill="var(--color-primary)"/>
+                                    <circle cx="185" cy="82" r="4" fill="var(--color-primary)"/>
+                                    <circle cx="305" cy="78" r="4" fill="var(--color-primary)"/>
+                                    <circle cx="434" cy="62" r="4.5" fill="var(--color-primary)" stroke="var(--color-surface-solid)" stroke-width="2"/>
+                                </g>
+
+                                <g id="progressChartTooltip" transform="translate(408, 22)">
+                                    <rect x="0" y="0" width="44" height="24" rx="8" class="chart-tooltip-pill"/>
+                                    <text id="chartTooltipValue" x="22" y="16" text-anchor="middle" class="chart-tooltip-text">0%</text>
+                                </g>
+                            </svg>
+                        </div>
                     </div>
+
                 </div>
 
-            </section>
-
-
-            <!-- GENERATE NEW SUBJECT -->
-            <section class="generate-subject-card" id="generate-subject-section">
-                <div class="eyebrow">SUBJECT SETUP</div>
-                <h2 style="margin: 6px 0;">Add a new subject</h2>
-                <p class="panel-description" style="margin: 0;">
-                    Enter a subject name to set up topics, prerequisites, diagnostic questions, and learning resources.
-                </p>
-
-                <form class="generate-subject-form" id="generateSubjectForm">
-                    <input
-                        type="text"
-                        id="newSubjectName"
-                        class="generate-subject-input"
-                        placeholder="Subject name (e.g., C, C++, DBMS)"
-                        required
-                    >
-                    <input
-                        type="text"
-                        id="newSubjectDesc"
-                        class="generate-subject-input"
-                        placeholder="Focus or level (optional, e.g., Core concepts)"
-                    >
-                    <button type="submit" class="button button-primary" id="generateSubjectBtn">
-                        Add Subject +
-                    </button>
-                </form>
-
-                <div class="generate-status" id="generateSubjectStatus" aria-live="polite"></div>
-            </section>
-
-
-            <!-- LEARNING OVERVIEW -->
-            <section class="dashboard-section">
-
-                <div class="subject-toolbar">
-                    <div>
-                        <div class="eyebrow">YOUR OVERVIEW</div>
-                        <h2>Your learning at a glance</h2>
-                    </div>
-
-                    <div class="subject-filter-group">
-                        <label for="subjectFilterSelect" style="font-size: 0.9rem; font-weight: 600;">
-                            Subject:
-                        </label>
-                        <select id="subjectFilterSelect" class="subject-select">
-                            <option value="">All subjects</option>
-                        </select>
-                        <span class="sample-note" id="dataSourceLabel">
-                            Synced with SQLite
+                <!-- LEARNING PATH HORIZONTAL STEPPER -->
+                <div class="stepper-banner" aria-label="Learning Cycle">
+                    <div class="stepper-intro">
+                        <span class="stepper-bulb-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
                         </span>
+                        <div>
+                            <h2>Your Learning Path</h2>
+                            <p>A personalized roadmap to help you learn better.</p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="stats-grid">
+                    <div class="stepper-nodes">
+                        <a href="/diagnostic" class="stepper-node is-active" data-subject-link="/diagnostic">
+                            <span class="stepper-circle">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+                            </span>
+                            <span>Assess</span>
+                        </a>
+                        <span class="stepper-connector" aria-hidden="true"></span>
+                        <a href="#learning-gaps" class="stepper-node" data-view-target="gaps">
+                            <span class="stepper-circle">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                            </span>
+                            <span>Diagnose</span>
+                        </a>
+                        <span class="stepper-connector" aria-hidden="true"></span>
+                        <a href="/learning-resources" class="stepper-node" data-subject-link="/learning-resources">
+                            <span class="stepper-circle">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="8 6 19 12 8 18 8 6"/></svg>
+                            </span>
+                            <span>Learn</span>
+                        </a>
+                        <span class="stepper-connector" aria-hidden="true"></span>
+                        <a href="/retest" class="stepper-node" data-subject-link="/retest">
+                            <span class="stepper-circle">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+                            </span>
+                            <span>Retest</span>
+                        </a>
+                        <span class="stepper-connector" aria-hidden="true"></span>
+                        <a href="#progress" class="stepper-node" data-view-target="progress">
+                            <span class="stepper-circle">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="13" width="3.5" height="6" rx="1"/><rect x="10.2" y="9" width="3.5" height="10" rx="1"/><rect x="15.5" y="5" width="3.5" height="14" rx="1"/></svg>
+                            </span>
+                            <span>Track</span>
+                        </a>
+                    </div>
 
-                    <article class="stat-card">
-                        <div class="stat-card-top">
-                            <span class="stat-icon plum-icon">▤</span>
-                            <span class="stat-trend">Your activity</span>
-                        </div>
-
-                        <div class="stat-number" id="testsCompleted">0</div>
-                        <h3>Tests completed</h3>
-                        <p>Diagnostic and retest attempts</p>
-                    </article>
-
-                    <article class="stat-card">
-                        <div class="stat-card-top">
-                            <span class="stat-icon rose-icon">◎</span>
-                            <span class="stat-trend">Keep exploring</span>
-                        </div>
-
-                        <div class="stat-number" id="topicsStudied">0</div>
-                        <h3>Topics tracked</h3>
-                        <p>Concepts in selected view</p>
-                    </article>
-
-                    <article class="stat-card">
-                        <div class="stat-card-top">
-                            <span class="stat-icon green-icon">✓</span>
-                            <span class="stat-trend">Latest score</span>
-                        </div>
-
-                        <div class="stat-number">
-                            <span id="overallProgress">0</span><small>%</small>
-                        </div>
-
-                        <h3>Learning progress</h3>
-
-                        <div
-                            class="mini-progress"
-                            role="progressbar"
-                            aria-label="Overall learning progress"
-                            aria-valuemin="0"
-                            aria-valuemax="100"
-                            aria-valuenow="0"
-                            id="overallProgressBar"
-                        >
-                            <span id="overallProgressFill" style="width: 0%"></span>
-                        </div>
-                    </article>
-
-                    <article class="stat-card">
-                        <div class="stat-card-top">
-                            <span class="stat-icon orange-icon">✳</span>
-                            <span class="stat-trend">Focus area</span>
-                        </div>
-
-                        <div class="stat-number" id="gapsCount">0</div>
-                        <h3>Topics to strengthen</h3>
-                        <p>Open learning gaps from your attempts</p>
-                    </article>
-
+                    <a href="#learning-path" class="button button-primary" data-view-target="learning-path">
+                        Continue Path <span aria-hidden="true">→</span>
+                    </a>
                 </div>
 
             </section>
 
+            <!-- ===================================================
+                 VIEW 2: SUBJECT-SCOPED LEARNING GAPS
+                 =================================================== -->
+            <section class="dashboard-view" id="view-gaps" data-view="gaps" hidden>
 
-            <!-- LEARNING PATH AND GAPS -->
-            <div class="dashboard-content-grid">
-
-                <section class="dashboard-panel learning-panel" id="learning-path">
-
-                    <div class="panel-heading">
-                        <div>
-                            <div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div>
-                            <h2>Your learning path</h2>
-                        </div>
-
-                        <span class="panel-decoration" id="pathRangeLabel">TOPICS</span>
+                <div class="view-header">
+                    <div>
+                        <div class="eyebrow">LEARNING GAPS BY SUBJECT</div>
+                        <h1>Targeted <em>Learning Gaps</em></h1>
+                        <p>Select a subject below to view only the concepts and prerequisites that need focus in that subject.</p>
                     </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <a href="/learning-resources" class="button button-secondary" data-subject-link="/learning-resources">
+                            Study Resources →
+                        </a>
+                        <a href="/retest" class="button button-primary" data-subject-link="/retest">
+                            Take Retest ↻
+                        </a>
+                    </div>
+                </div>
 
-                    <p class="panel-description">
-                        Your live topic standing from your latest assessment.
-                    </p>
+                <div class="subject-pills-bar" id="gapsSubjectPills" role="tablist" aria-label="Filter learning gaps by subject"></div>
 
-                    <div class="learning-path-list" id="learningPathList"></div>
-
-                    <a href="/prerequisite-map" class="text-link" id="viewTopicsButton">
-                        View prerequisite map <span aria-hidden="true">→</span>
-                    </a>
-
-                </section>
-
-
-                <section class="dashboard-panel gaps-panel" id="learning-gaps">
-
+                <div class="dashboard-panel" id="learning-gaps">
                     <div class="panel-heading">
                         <div>
-                            <div class="eyebrow">PERSONALIZED INSIGHTS</div>
-                            <h2>Let's strengthen these</h2>
+                            <div class="eyebrow" id="gapsActiveSubjectLabel">SUBJECT INSIGHTS</div>
+                            <h2>Topics to strengthen</h2>
                         </div>
-
                         <span class="gap-heading-icon">◎</span>
                     </div>
 
                     <p class="panel-description">
-                        Topics and prerequisites flagged from your saved attempts.
+                        Topics and prerequisites flagged from your saved attempts for the selected subject.
                     </p>
 
                     <div class="gap-list" id="learningGapsList"></div>
@@ -401,94 +451,221 @@
                     <div class="encouragement-box">
                         <span>✦</span>
                         <p>
-                            Review prerequisites and resources, then take a retest to resolve gaps.
+                            Review prerequisites and resources, then take a retest to resolve gaps in this subject.
                         </p>
                     </div>
-
-                </section>
-
-            </div>
-
-
-            <!-- PROGRESS AND ACTIVITY -->
-            <div class="dashboard-content-grid lower-grid">
-
-                <section class="dashboard-panel progress-panel" id="progress">
-
-                    <div class="panel-heading">
-                        <div>
-                            <div class="eyebrow">YOUR GROWTH</div>
-                            <h2>Progress snapshot</h2>
-                        </div>
-
-                        <span class="progress-period" id="progressTopicsCount">0 topics</span>
-                    </div>
-
-                    <p class="panel-description">
-                        Real-time percentages from your latest saved attempt.
-                    </p>
-
-                    <div class="topic-progress-list" id="topicProgressList"></div>
-
-                    <div class="chart-legend">
-                        <span class="legend-dot mastered-dot"></span>
-                        Stronger understanding
-                        <span class="legend-dot developing-dot"></span>
-                        Needs practice
-                    </div>
-
-                </section>
-
-
-                <section class="dashboard-panel activity-panel" id="recent-activity">
-
-                    <div class="panel-heading">
-                        <div>
-                            <div class="eyebrow">YOUR JOURNEY SO FAR</div>
-                            <h2>Recent activity</h2>
-                        </div>
-                    </div>
-
-                    <div class="activity-list" id="recentActivityList"></div>
-
-                    <div class="activity-footer">
-                        <span class="activity-status-dot"></span>
-                        Live from your RootLearn database attempts.
-                    </div>
-
-                </section>
-
-            </div>
-
-
-            <!-- BOTTOM CALL TO ACTION -->
-            <section class="dashboard-cta">
-
-                <div class="cta-symbol" aria-hidden="true">✳</div>
-
-                <div class="cta-copy">
-                    <div class="eyebrow">RETEST & GROW</div>
-                    <h2>Ready to check your improvement?</h2>
-                    <p>
-                        After reviewing learning gaps, prerequisites, and resources, take a retest to update your mastery and resolve open gaps.
-                    </p>
-                </div>
-
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <button
-                        type="button"
-                        class="button button-light"
-                        id="startDiagnosticButton"
-                    >
-                        Start diagnostic <span aria-hidden="true">↗</span>
-                    </button>
-                    <a href="/retest" class="button button-primary" id="startRetestButton">
-                        Take retest <span aria-hidden="true">↻</span>
-                    </a>
                 </div>
 
             </section>
 
+            <!-- ===================================================
+                 VIEW 3: LEARNING PATH & PERSONALIZED INSIGHTS
+                 =================================================== -->
+            <section class="dashboard-view" id="view-learning-path" data-view="learning-path" hidden>
+
+                <div class="view-header">
+                    <div>
+                        <div class="eyebrow">YOUR PERSONALIZED ROADMAP</div>
+                        <h1>Your <em>Learning Path</em></h1>
+                        <p>Live topic standing and personalized next steps, organized cleanly by subject.</p>
+                    </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <a href="/learning-path" class="button button-secondary">
+                            Topic Explorer ↗
+                        </a>
+                        <a href="/prerequisite-map" class="button button-primary" data-subject-link="/prerequisite-map">
+                            Prerequisite Map →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="subject-pills-bar" id="pathSubjectPills" role="tablist" aria-label="Filter learning path by subject"></div>
+
+                <div class="dashboard-content-grid" style="margin-top: 0;">
+
+                    <section class="dashboard-panel learning-panel" id="learning-path">
+
+                        <div class="panel-heading">
+                            <div>
+                                <div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div>
+                                <h2>Topic standing</h2>
+                            </div>
+                            <span class="panel-decoration" id="pathRangeLabel">TOPICS</span>
+                        </div>
+
+                        <p class="panel-description">
+                            Your live topic standing from your latest assessment.
+                        </p>
+
+                        <div class="learning-path-list" id="learningPathList"></div>
+
+                        <a href="/prerequisite-map" class="text-link" id="viewTopicsButton" data-subject-link="/prerequisite-map">
+                            View prerequisite map <span aria-hidden="true">→</span>
+                        </a>
+
+                    </section>
+
+                    <section class="dashboard-panel gaps-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <div class="eyebrow">PERSONALIZED INSIGHTS</div>
+                                <h2>Let's strengthen these</h2>
+                            </div>
+                            <span class="gap-heading-icon">✦</span>
+                        </div>
+
+                        <p class="panel-description">
+                            Recommended focus areas and next actions for this subject.
+                        </p>
+
+                        <div class="gap-list" id="pathInsightsList"></div>
+
+                        <div class="encouragement-box">
+                            <span>✦</span>
+                            <p>
+                                Start a diagnostic test or jump straight into targeted study resources to build momentum.
+                            </p>
+                        </div>
+
+                        <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button type="button" class="button button-secondary" id="startDiagnosticButton">
+                                Start diagnostic ↗
+                            </button>
+                            <a href="/retest" class="button button-primary" id="startRetestButton" data-subject-link="/retest">
+                                Take retest ↻
+                            </a>
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+            <!-- ===================================================
+                 VIEW 4: PROGRESS & RECENT ACTIVITY
+                 =================================================== -->
+            <section class="dashboard-view" id="view-progress" data-view="progress" hidden>
+
+                <div class="view-header">
+                    <div>
+                        <div class="eyebrow">YOUR GROWTH</div>
+                        <h1>Progress &amp; <em>Activity</em></h1>
+                        <p>Track mastery percentages across topics and review your recent test attempts.</p>
+                    </div>
+                    <span class="sample-note" id="dataSourceLabel">
+                        Synced with SQLite
+                    </span>
+                </div>
+
+                <div class="subject-pills-bar" id="progressSubjectPills" role="tablist" aria-label="Filter progress by subject"></div>
+
+                <div class="dashboard-content-grid lower-grid" style="margin-top: 0;">
+
+                    <section class="dashboard-panel progress-panel" id="progress">
+
+                        <div class="panel-heading">
+                            <div>
+                                <div class="eyebrow">TOPIC MASTERY</div>
+                                <h2>Progress snapshot</h2>
+                            </div>
+
+                            <span class="progress-period" id="progressTopicsCount">0 topics</span>
+                        </div>
+
+                        <p class="panel-description">
+                            Real-time percentages from your latest saved attempt.
+                        </p>
+
+                        <div class="topic-progress-list" id="topicProgressList"></div>
+
+                        <div class="chart-legend">
+                            <span class="legend-dot mastered-dot"></span>
+                            Stronger understanding
+                            <span class="legend-dot developing-dot"></span>
+                            Needs practice
+                        </div>
+
+                    </section>
+
+                    <section class="dashboard-panel activity-panel" id="recent-activity">
+
+                        <div class="panel-heading">
+                            <div>
+                                <div class="eyebrow">YOUR JOURNEY SO FAR</div>
+                                <h2>Recent activity</h2>
+                            </div>
+                        </div>
+
+                        <div class="activity-list" id="recentActivityList"></div>
+
+                        <div class="activity-footer">
+                            <span class="activity-status-dot"></span>
+                            Live from your RootLearn database attempts.
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+            <!-- ===================================================
+                 VIEW 5: ADD SUBJECT SETUP
+                 =================================================== -->
+            <section class="dashboard-view" id="view-add-subject" data-view="add-subject" hidden>
+
+                <div class="view-header">
+                    <div>
+                        <div class="eyebrow">SUBJECT SETUP</div>
+                        <h1>Add a <em>New Subject</em></h1>
+                        <p>Create a complete curriculum with topics, prerequisites, diagnostic questions, and learning resources.</p>
+                    </div>
+                </div>
+
+                <section class="generate-subject-card" id="generate-subject-section">
+                    <div class="eyebrow">CREATE CURRICULUM</div>
+                    <h2 style="margin: 6px 0; font-family: var(--font-heading); font-size: 22px;">Set up a new subject</h2>
+                    <p class="panel-description" style="margin: 0;">
+                        Enter a subject name below to generate topics, prerequisite links, diagnostic questions, and study links.
+                    </p>
+
+                    <form class="generate-subject-form" id="generateSubjectForm">
+                        <input
+                            type="text"
+                            id="newSubjectName"
+                            class="generate-subject-input"
+                            placeholder="Subject name (e.g., C, C++, DBMS)"
+                            required
+                        >
+                        <input
+                            type="text"
+                            id="newSubjectDesc"
+                            class="generate-subject-input"
+                            placeholder="Focus or level (optional, e.g., Core concepts)"
+                        >
+                        <button type="submit" class="button button-primary" id="generateSubjectBtn">
+                            Add Subject +
+                        </button>
+                    </form>
+
+                    <div class="generate-status" id="generateSubjectStatus" aria-live="polite"></div>
+                </section>
+
+                <div class="glass-panel">
+                    <div class="panel-header-row">
+                        <div class="panel-title-with-icon">
+                            <span class="title-glyph" aria-hidden="true">✦</span>
+                            <h2>Your Subjects</h2>
+                        </div>
+                        <span class="progress-period" id="subjectsCountBadge">0 subjects</span>
+                    </div>
+
+                    <div class="existing-subjects-grid" id="existingSubjectsGrid"></div>
+                </div>
+
+            </section>
 
             <footer class="dashboard-footer">
                 <span>© <span id="dashboardYear"></span> RootLearn</span>
@@ -498,7 +675,6 @@
         </main>
 
     </div>
-
 
     <div class="dashboard-toast" id="dashboardToast" role="status" aria-live="polite"></div>
 
@@ -521,6 +697,181 @@
         const genStatus = document.getElementById("generateSubjectStatus");
         const genBtn = document.getElementById("generateSubjectBtn");
 
+        let allSubjects = [];
+        let activeView = "overview";
+
+        function escapeHtml(text) {
+            return String(text ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function syncExternalLinks() {
+            const sid = subjectSelect?.value || "";
+            const query = sid ? `?subject_id=${encodeURIComponent(sid)}` : "";
+            document.querySelectorAll("[data-subject-link]").forEach((el) => {
+                const base = el.getAttribute("data-subject-link");
+                if (base) el.setAttribute("href", `${base}${query}`);
+            });
+        }
+
+        function renderSubjectPills() {
+            const currentSid = subjectSelect?.value || "";
+
+            // For Learning Gaps: never dump all subjects together — auto-select first subject if "All" is selected
+            if ((activeView === "gaps" || activeView === "learning-path") && !currentSid && allSubjects.length) {
+                subjectSelect.value = String(allSubjects[0].subject_id);
+                syncExternalLinks();
+            }
+
+            const selectedSid = subjectSelect?.value || "";
+
+            // 1) Gaps Subject Pills (strictly per-subject, no "All")
+            const gapsPillsEl = document.getElementById("gapsSubjectPills");
+            if (gapsPillsEl) {
+                if (!allSubjects.length) {
+                    gapsPillsEl.innerHTML = "";
+                } else {
+                    gapsPillsEl.innerHTML = allSubjects.map((s) => {
+                        const isActive = String(s.subject_id) === String(selectedSid);
+                        return `<button type="button" class="subject-pill-btn ${isActive ? "active" : ""}" data-pick-subject="${escapeHtml(s.subject_id)}">${escapeHtml(s.subject_name)}</button>`;
+                    }).join("");
+                }
+            }
+
+            // 2) Learning Path Subject Pills (strictly per-subject when subjects exist)
+            const pathPillsEl = document.getElementById("pathSubjectPills");
+            if (pathPillsEl) {
+                if (!allSubjects.length) {
+                    pathPillsEl.innerHTML = "";
+                } else {
+                    pathPillsEl.innerHTML = allSubjects.map((s) => {
+                        const isActive = String(s.subject_id) === String(selectedSid);
+                        return `<button type="button" class="subject-pill-btn ${isActive ? "active" : ""}" data-pick-subject="${escapeHtml(s.subject_id)}">${escapeHtml(s.subject_name)}</button>`;
+                    }).join("");
+                }
+            }
+
+            // 3) Progress Subject Pills (includes "All subjects" + each subject)
+            const progressPillsEl = document.getElementById("progressSubjectPills");
+            if (progressPillsEl) {
+                progressPillsEl.innerHTML =
+                    `<button type="button" class="subject-pill-btn ${!selectedSid ? "active" : ""}" data-pick-subject="">All subjects</button>` +
+                    allSubjects.map((s) => {
+                        const isActive = String(s.subject_id) === String(selectedSid);
+                        return `<button type="button" class="subject-pill-btn ${isActive ? "active" : ""}" data-pick-subject="${escapeHtml(s.subject_id)}">${escapeHtml(s.subject_name)}</button>`;
+                    }).join("");
+            }
+
+            // Update Gaps Subject Label
+            const activeSubj = allSubjects.find((s) => String(s.subject_id) === String(selectedSid));
+            const gapsLabel = document.getElementById("gapsActiveSubjectLabel");
+            if (gapsLabel) {
+                gapsLabel.textContent = activeSubj
+                    ? `${activeSubj.subject_name.toUpperCase()} — LEARNING GAPS`
+                    : "SUBJECT INSIGHTS";
+            }
+        }
+
+        function renderSubjectsGrid() {
+            const grid = document.getElementById("existingSubjectsGrid");
+            const countBadge = document.getElementById("subjectsCountBadge");
+            if (countBadge) {
+                countBadge.textContent = `${allSubjects.length} ${allSubjects.length === 1 ? "subject" : "subjects"}`;
+            }
+            if (!grid) return;
+
+            if (!allSubjects.length) {
+                grid.innerHTML = `<p class="panel-description">No subjects added yet. Use the form above to create your first subject.</p>`;
+                return;
+            }
+
+            grid.innerHTML = allSubjects.map((s) => `
+                <article class="subject-mini-card">
+                    <div>
+                        <strong>${escapeHtml(s.subject_name)}</strong>
+                        <p>${escapeHtml(s.subject_description || "Core concepts, prerequisites, and diagnostics.")}</p>
+                    </div>
+                    <div class="subject-mini-actions">
+                        <a href="/diagnostic?subject_id=${encodeURIComponent(s.subject_id)}" class="subject-mini-link">Diagnostic</a>
+                        <button type="button" class="subject-mini-link" data-open-subject-gaps="${escapeHtml(s.subject_id)}" style="cursor:pointer;">Gaps</button>
+                        <a href="/learning-resources?subject_id=${encodeURIComponent(s.subject_id)}" class="subject-mini-link">Resources</a>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function switchView(viewName, updateHash = true) {
+            const validViews = ["overview", "gaps", "learning-path", "progress", "add-subject"];
+            if (!validViews.includes(viewName)) viewName = "overview";
+            activeView = viewName;
+
+            document.querySelectorAll(".dashboard-view").forEach((section) => {
+                section.hidden = section.getAttribute("data-view") !== viewName;
+            });
+
+            document.querySelectorAll(".sidebar-navigation .sidebar-link").forEach((link) => {
+                const target = link.getAttribute("data-view-target");
+                link.classList.toggle("active", target === viewName);
+            });
+
+            if (sidebar?.classList.contains("open")) {
+                sidebar.classList.remove("open");
+                mobileMenuButton?.setAttribute("aria-expanded", "false");
+            }
+
+            if (updateHash) {
+                const hashMap = {
+                    overview: "#overview",
+                    gaps: "#learning-gaps",
+                    "learning-path": "#learning-path",
+                    progress: "#progress",
+                    "add-subject": "#add-subject",
+                };
+                window.history.replaceState(null, "", hashMap[viewName] || "#overview");
+            }
+
+            // Auto-scope subject for Learning Gaps & Learning Path so gaps are never lumped together
+            if ((viewName === "gaps" || viewName === "learning-path") && !subjectSelect.value && allSubjects.length) {
+                subjectSelect.value = String(allSubjects[0].subject_id);
+                syncExternalLinks();
+                renderSubjectPills();
+                loadLiveDashboard();
+            } else {
+                renderSubjectPills();
+            }
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        document.addEventListener("click", (e) => {
+            const viewLink = e.target.closest("[data-view-target]");
+            if (viewLink) {
+                e.preventDefault();
+                switchView(viewLink.getAttribute("data-view-target"));
+                return;
+            }
+
+            const pillBtn = e.target.closest("[data-pick-subject]");
+            if (pillBtn) {
+                subjectSelect.value = pillBtn.getAttribute("data-pick-subject") || "";
+                syncExternalLinks();
+                renderSubjectPills();
+                loadLiveDashboard();
+                return;
+            }
+
+            const gapsQuickBtn = e.target.closest("[data-open-subject-gaps]");
+            if (gapsQuickBtn) {
+                subjectSelect.value = gapsQuickBtn.getAttribute("data-open-subject-gaps") || "";
+                syncExternalLinks();
+                switchView("gaps");
+                loadLiveDashboard();
+            }
+        });
+
         document.getElementById("startDiagnosticButton")?.addEventListener("click", () => {
             const selectedId = subjectSelect?.value;
             window.location.href = selectedId
@@ -528,20 +879,13 @@
                 : "/diagnostic";
         });
 
-        function escapeHtml(text) {
-            return String(text ?? "")
-                .replace(/&/g, "&")
-                .replace(/</g, "<")
-                .replace(/>/g, ">")
-                .replace(/"/g, '"');
-        }
-
         async function loadSubjects(selectedSubjectId = "") {
             if (!subjectSelect) return;
             try {
                 const res = await fetch("/api/subjects");
                 const data = await res.json();
                 if (res.ok && data.status === "success" && Array.isArray(data.subjects)) {
+                    allSubjects = data.subjects;
                     const currentVal = selectedSubjectId || subjectSelect.value;
                     subjectSelect.innerHTML = `<option value="">All subjects</option>` + data.subjects
                         .map((s) => `<option value="${escapeHtml(s.subject_id)}">${escapeHtml(s.subject_name)}</option>`)
@@ -549,22 +893,99 @@
                     if (currentVal) {
                         subjectSelect.value = String(currentVal);
                     }
+                    syncExternalLinks();
+                    renderSubjectPills();
+                    renderSubjectsGrid();
                 }
             } catch {
                 // Keep existing dropdown options on transient error
             }
         }
 
+        function updateProgressChart(topics, overallProgress) {
+            const tooltipText = document.getElementById("chartTooltipValue");
+            if (tooltipText) {
+                tooltipText.textContent = `${overallProgress}%`;
+            }
+
+            const points = topics.length >= 2
+                ? topics.slice(0, 6).map((t) => Math.max(0, Math.min(100, Number(t.progress ?? 0))))
+                : [0, Math.round(overallProgress * 0.6), Math.round(overallProgress * 0.8), overallProgress];
+
+            const minX = 54;
+            const maxX = 434;
+            const minY = 130;
+            const maxY = 20;
+            const spanX = (maxX - minX) / Math.max(1, points.length - 1);
+
+            const coords = points.map((pct, i) => ({
+                x: Math.round(minX + i * spanX),
+                y: Math.round(minY - (pct / 100) * (minY - maxY)),
+            }));
+
+            let lineD = `M ${coords[0].x} ${coords[0].y}`;
+            for (let i = 0; i < coords.length - 1; i++) {
+                const p0 = coords[i];
+                const p1 = coords[i + 1];
+                const cx = Math.round((p0.x + p1.x) / 2);
+                lineD += ` C ${cx} ${p0.y}, ${cx} ${p1.y}, ${p1.x} ${p1.y}`;
+            }
+
+            const last = coords[coords.length - 1];
+            const areaD = `${lineD} L ${last.x} ${minY} L ${coords[0].x} ${minY} Z`;
+
+            const lineEl = document.getElementById("progressChartLine");
+            const areaEl = document.getElementById("progressChartArea");
+            const dotsEl = document.getElementById("progressChartDots");
+            const tooltipEl = document.getElementById("progressChartTooltip");
+
+            if (lineEl) lineEl.setAttribute("d", lineD);
+            if (areaEl) areaEl.setAttribute("d", areaD);
+            if (dotsEl) {
+                dotsEl.innerHTML = coords.map((c, idx) =>
+                    idx === coords.length - 1
+                        ? `<circle cx="${c.x}" cy="${c.y}" r="4.5" fill="var(--color-primary)" stroke="var(--color-surface-solid)" stroke-width="2"/>`
+                        : `<circle cx="${c.x}" cy="${c.y}" r="3.8" fill="var(--color-primary)"/>`
+                ).join("");
+            }
+            if (tooltipEl) {
+                const tx = Math.min(410, Math.max(54, last.x - 22));
+                const ty = Math.max(4, last.y - 34);
+                tooltipEl.setAttribute("transform", `translate(${tx}, ${ty})`);
+            }
+        }
+
+        function renderGapsMarkup(gaps) {
+            if (!gaps.length) {
+                return `
+                    <p class="panel-description">
+                        No open learning gaps right now for this subject. Complete a diagnostic or retest to evaluate topics.
+                    </p>
+                `;
+            }
+            return gaps.map((g) => `
+                <div class="gap-item">
+                    <div>
+                        <strong>${escapeHtml(g.topic)}</strong>
+                        <p>${escapeHtml(g.reason || "Needs practice")}</p>
+                    </div>
+                    <span class="gap-tag">${escapeHtml(g.gap_type || "Gap")}</span>
+                </div>
+            `).join("");
+        }
+
         function renderDashboard(data) {
             const student = data.student || {};
-            const name = student.name || "Student";
-            const initial = name.trim().charAt(0).toUpperCase() || "S";
+            const name = student.name || "Learner";
+            const initial = name.trim().charAt(0).toUpperCase() || "R";
 
             document.getElementById("studentAvatar").textContent = initial;
+            document.getElementById("greetingHeading").innerHTML =
+                `Hello, ${escapeHtml(name)}! <span class="sparkle" aria-hidden="true">✦</span>`;
             document.getElementById("accountStatusBadge").textContent =
                 data.authStatus === "authenticated" ? name.toUpperCase() : "LIVE DB";
             document.getElementById("welcomeGreeting").textContent =
-                `Welcome back, ${name}! Here is your live progress from RootLearn.`;
+                "Let's make today count.";
 
             const testsCompleted = Number(student.testsCompleted ?? 0);
             const topicsStudied = Number(student.topicsStudied ?? 0);
@@ -573,14 +994,24 @@
             const topics = Array.isArray(data.topics) ? data.topics : [];
             const activities = Array.isArray(data.activities) ? data.activities : [];
 
+            const totalTopicsCount = Math.max(topics.length, topicsStudied, 10);
+            const coveredPct = totalTopicsCount ? Math.round((topicsStudied / totalTopicsCount) * 100) : 0;
+
             document.getElementById("testsCompleted").textContent = String(testsCompleted);
             document.getElementById("topicsStudied").textContent = String(topicsStudied);
+            document.getElementById("topicsTotalLabel").textContent = `/ ${topics.length || 10}`;
+            document.getElementById("topicsCoveredBar").style.width = `${Math.max(8, coveredPct)}%`;
+
             document.getElementById("overallProgress").textContent = String(overallProgress);
             document.getElementById("overallProgressBar").setAttribute("aria-valuenow", String(overallProgress));
             document.getElementById("overallProgressFill").style.width = `${overallProgress}%`;
+            document.getElementById("sidebarProgressFill").style.width = `${Math.max(12, overallProgress)}%`;
+
             document.getElementById("gapsCount").textContent = String(gaps.length);
             document.getElementById("sidebarGapsCount").textContent = String(gaps.length);
             document.getElementById("progressTopicsCount").textContent = `${topics.length} topics`;
+
+            updateProgressChart(topics, overallProgress);
 
             const pathList = document.getElementById("learningPathList");
             if (!topics.length) {
@@ -603,24 +1034,10 @@
                 }).join("");
             }
 
-            const gapsList = document.getElementById("learningGapsList");
-            if (!gaps.length) {
-                gapsList.innerHTML = `
-                    <p class="panel-description">
-                        No open learning gaps right now. Complete a diagnostic or retest to evaluate topics.
-                    </p>
-                `;
-            } else {
-                gapsList.innerHTML = gaps.map((g) => `
-                    <div class="gap-item">
-                        <div>
-                            <strong>${escapeHtml(g.topic)}</strong>
-                            <p>${escapeHtml(g.reason || "Needs practice")}</p>
-                        </div>
-                        <span class="gap-tag">${escapeHtml(g.gap_type || "Gap")}</span>
-                    </div>
-                `).join("");
-            }
+            const gapsHtml = renderGapsMarkup(gaps);
+            document.getElementById("learningGapsList").innerHTML = gapsHtml;
+            const pathInsightsEl = document.getElementById("pathInsightsList");
+            if (pathInsightsEl) pathInsightsEl.innerHTML = gapsHtml;
 
             const progressList = document.getElementById("topicProgressList");
             if (!topics.length) {
@@ -693,6 +1110,8 @@
         }
 
         subjectSelect?.addEventListener("change", () => {
+            syncExternalLinks();
+            renderSubjectPills();
             loadLiveDashboard();
         });
 
@@ -736,11 +1155,21 @@
             }
         });
 
+        function resolveInitialView() {
+            const hash = window.location.hash;
+            if (hash === "#learning-gaps") return "gaps";
+            if (hash === "#learning-path") return "learning-path";
+            if (hash === "#progress" || hash === "#recent-activity") return "progress";
+            if (hash === "#add-subject" || hash === "#generate-subject-section") return "add-subject";
+            return "overview";
+        }
+
         (async function init() {
             await loadSubjects();
+            const initialView = resolveInitialView();
+            switchView(initialView, false);
             await loadLiveDashboard();
         })();
     </script>
-<script src="../js/theme.js"></script>
 </body>
 </html>

@@ -3,94 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8F4F8">
     <title>Retest | RootLearn</title>
 
+    <script src="../js/theme.js"></script>
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
-<link rel="stylesheet" href="../css/theme-pages.css">
-    <style>
-        .retest-wrap {
-            max-width: 860px;
-            margin: 32px auto;
-            padding: 0 20px 60px;
-        }
-        .retest-card {
-            background: #fff;
-            border: 1px solid var(--color-border);
-            border-radius: 16px;
-            padding: 24px;
-            margin-bottom: 18px;
-        }
-        .retest-topic-pill {
-            display: inline-block;
-            font-size: 0.78rem;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: rgba(99, 59, 82, 0.1);
-            color: var(--color-primary);
-            margin-bottom: 10px;
-        }
-        .retest-options {
-            display: grid;
-            gap: 10px;
-            margin-top: 14px;
-        }
-        .retest-option {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 14px;
-            border: 1px solid var(--color-border);
-            border-radius: 10px;
-            cursor: pointer;
-            background: #faf7f2;
-        }
-        .retest-option:hover {
-            border-color: var(--color-primary);
-        }
-        .retest-result {
-            display: none;
-            background: #eef5ec;
-            border: 1px solid #c6d8c6;
-            color: #25472a;
-            border-radius: 14px;
-            padding: 22px;
-            margin-top: 24px;
-        }
-        .retest-result.visible {
-            display: block;
-        }
-    </style>
+    <link rel="stylesheet" href="../css/theme-pages.css">
 </head>
 <body class="dashboard-body">
+
+    <header class="diagnostic-header">
+        <a href="/dashboard" class="diagnostic-brand">
+            <span class="brand-mark is-svg" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 10C14 10 10.5 6.5 5 7.2V20.5C10.5 19.8 14 23 14 23C14 23 17.5 19.8 23 20.5V7.2C17.5 6.5 14 10 14 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity="0.14"/>
+                    <path d="M14 10V23" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    <path d="M14 8.5C14 5.8 16.5 4 19 4.5C18.5 7 16.3 8.5 14 8.5Z" fill="var(--color-botanical)"/>
+                    <path d="M14 9C14 6.4 11.7 4.6 9.3 5C9.8 7.5 11.8 9 14 9Z" fill="currentColor"/>
+                </svg>
+            </span>
+            <span>RootLearn</span>
+        </a>
+
+        <div class="header-right-actions">
+            <a href="/learning-resources" class="back-link">← Resources</a>
+            <a href="/dashboard" class="back-link">Dashboard</a>
+
+            <button
+                type="button"
+                id="themeToggleBtn"
+                class="theme-pill-toggle"
+                aria-label="Toggle light and dark theme"
+                aria-pressed="false"
+            >
+                <span class="theme-pill-option" data-mode="light" aria-hidden="true">☀</span>
+                <span class="theme-pill-option" data-mode="dark" aria-hidden="true">☾</span>
+            </button>
+        </div>
+    </header>
+
     <div class="retest-wrap">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 26px;">
             <div>
                 <div class="eyebrow">STEP 5 · RETEST</div>
-                <h1 style="margin: 6px 0;">Concept Retest</h1>
+                <h1 style="margin: 6px 0 8px; font-family: var(--font-heading); font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 500;">
+                    Concept <em style="color: var(--color-primary); font-style: italic;">Retest</em>
+                </h1>
                 <p id="retestSubtitle" class="panel-description" style="margin: 0;">
                     Re-testing your targeted gap and prerequisite topics to verify mastery.
                 </p>
             </div>
-            <div style="display: flex; gap: 10px;">
-                <a href="/learning-resources" class="button button-secondary">← Resources</a>
-                <a href="/dashboard" class="button button-primary">Dashboard</a>
-            </div>
         </div>
 
         <form id="retestForm">
-            <div id="retestQuestionsContainer">Loading retest questions...</div>
+            <div id="retestQuestionsContainer">
+                <div class="retest-card">Loading retest questions...</div>
+            </div>
 
-            <div style="margin-top: 20px; display: flex; gap: 12px;">
+            <div style="margin-top: 22px; display: flex; gap: 12px;">
                 <button type="submit" class="button button-primary" id="submitRetestBtn">
-                    Submit Retest & Update Progress →
+                    Submit Retest &amp; Update Progress →
                 </button>
             </div>
         </form>
 
-        <div id="retestResultBox" class="retest-result" aria-live="polite"></div>
+        <div id="retestResultBox" class="retest-result" style="display: none;" aria-live="polite"></div>
     </div>
 
     <script>
@@ -103,10 +82,10 @@
 
         function escapeHtml(text) {
             return String(text ?? "")
-                .replace(/&/g, "&")
-                .replace(/</g, "<")
-                .replace(/>/g, ">")
-                .replace(/"/g, '"');
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
         }
 
         async function loadRetestQuestions() {
@@ -131,7 +110,7 @@
                     <article class="retest-card">
                         <span class="retest-topic-pill">${escapeHtml(q.topic_name)}</span>
                         <h3>Q${index + 1}. ${escapeHtml(q.question_text)}</h3>
-                        <div class="retest-options">
+                        <div class="retest-options" style="display: grid; gap: 10px;">
                             ${["A", "B", "C", "D"].map((opt) => {
                                 const label = q[`option_${opt.toLowerCase()}`];
                                 if (!label) return "";
@@ -175,7 +154,7 @@
 
                 if (!res.ok || data.status !== "success") {
                     resultBox.innerHTML = `<strong>Error:</strong> ${escapeHtml(data.message || "Could not submit retest.")}`;
-                    resultBox.classList.add("visible");
+                    resultBox.style.display = "block";
                     return;
                 }
 
@@ -187,20 +166,19 @@
                     <h2 style="margin-top: 0;">Retest Score: ${data.percentage}% (${data.correct}/${data.total_questions})</h2>
                     <p>Saved to SQLite (Attempt #${data.attempt_id}). Open gaps resolved: <strong>${data.resolved_gaps ?? 0}</strong>.</p>
                     <ul>${topicSummary}</ul>
-                    <div style="margin-top: 14px;">
+                    <div style="margin-top: 16px;">
                         <a href="/dashboard" class="button button-primary">Back to Live Dashboard →</a>
                     </div>
                 `;
-                resultBox.classList.add("visible");
+                resultBox.style.display = "block";
                 resultBox.scrollIntoView({ behavior: "smooth" });
             } catch (err) {
                 resultBox.innerHTML = `<strong>Network error:</strong> Could not reach /api/retest/submit.`;
-                resultBox.classList.add("visible");
+                resultBox.style.display = "block";
             }
         });
 
         loadRetestQuestions();
     </script>
-    <script src="../js/theme.js"></script>
 </body>
 </html>

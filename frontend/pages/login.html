@@ -2,16 +2,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta
-        name="description"
-        content="Log in to RootLearn to continue your personalized learning journey."
-    >
+    <meta name="description" content="Log in to RootLearn to continue your personalized learning journey.">
+    <meta name="theme-color" content="#F8F4F8">
 
     <title>Log In | RootLearn</title>
 
+    <script src="../js/theme.js"></script>
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/theme-pages.css">
@@ -24,15 +21,19 @@
         }
 
         .login-story {
+            position: relative;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             padding: 42px clamp(28px, 5vw, 76px);
-            background: #EDE3DB;
+            background: var(--color-surface-card-soft);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-right: 1px solid var(--color-border);
         }
 
         .login-story .brand {
-            color: var(--color-primary);
+            color: var(--color-text);
         }
 
         .login-story-content {
@@ -41,74 +42,98 @@
         }
 
         .login-story-content h1 {
-            margin: 25px 0;
-            font-size: clamp(2.7rem, 4.5vw, 4.4rem);
+            margin: 22px 0;
+            font-size: clamp(2.6rem, 4.4vw, 4.1rem);
+            font-weight: 600;
         }
 
         .login-story-content h1 em {
             color: var(--color-primary);
+            font-style: italic;
+            font-weight: 500;
         }
 
         .login-story-content > p {
             max-width: 440px;
-            line-height: 1.9;
+            line-height: 1.85;
         }
 
         .login-quote {
-            margin-top: 35px;
-            padding: 22px;
-            border-left: 3px solid var(--color-accent);
-            background: rgba(255, 255, 255, 0.58);
-            border-radius: 0 12px 12px 0;
+            margin-top: 34px;
+            padding: 22px 24px;
+            border-left: 3px solid var(--color-primary);
+            background: var(--color-surface);
+            border: 1px solid var(--glass-border);
+            border-left-width: 3px;
+            border-left-color: var(--color-primary);
+            border-radius: 16px;
+            box-shadow: var(--shadow-soft);
         }
 
         .login-quote p {
             margin: 0 0 9px;
             color: var(--color-text);
-            font-family: "Playfair Display", Georgia, serif;
+            font-family: var(--font-heading);
             font-size: 1.2rem;
+            font-style: italic;
         }
 
         .login-quote span {
             color: var(--color-text-muted);
             font-size: 0.78rem;
+            font-weight: 600;
         }
 
         .login-story-footer {
             color: var(--color-text-muted);
-            font-size: 0.8rem;
+            font-size: 0.82rem;
         }
 
         .login-form-side {
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 48px 24px;
-            background: var(--color-bg);
+            padding: 36px 24px 48px;
+        }
+
+        .login-top-bar {
+            width: min(100%, 440px);
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
         }
 
         .login-form-container {
-            width: min(100%, 420px);
+            width: min(100%, 440px);
+            padding: 36px 34px;
+            border-radius: 26px;
+            background: var(--color-surface);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-hero);
         }
 
         .login-mobile-brand {
             display: none;
-            margin-bottom: 40px;
+            margin-bottom: 28px;
         }
 
         .login-heading {
-            margin-bottom: 12px;
-            font-size: clamp(2.4rem, 4vw, 3.2rem);
+            margin-bottom: 10px;
+            font-size: clamp(2.1rem, 3.8vw, 2.8rem);
         }
 
         .login-subtitle {
-            margin-bottom: 34px;
-            line-height: 1.8;
+            margin-bottom: 28px;
+            line-height: 1.75;
+            font-size: 0.94rem;
         }
 
         .login-form {
             display: grid;
-            gap: 22px;
+            gap: 20px;
         }
 
         .login-field {
@@ -124,17 +149,18 @@
 
         .login-field input {
             width: 100%;
-            min-height: 51px;
+            min-height: 50px;
             padding: 12px 15px;
-            border: 1px solid var(--color-border);
-            border-radius: 12px;
-            background: white;
+            border: 1px solid var(--color-border-strong);
+            border-radius: 14px;
+            background: var(--color-surface-solid);
             color: var(--color-text);
         }
 
         .login-field input:focus {
-            outline: 3px solid rgba(99, 59, 82, 0.12);
+            outline: none;
             border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px var(--color-accent-soft);
         }
 
         .login-password-wrap {
@@ -161,20 +187,21 @@
         .login-success {
             display: none;
             padding: 12px 14px;
-            border-radius: 10px;
+            border-radius: 12px;
             font-size: 0.85rem;
+            margin-bottom: 16px;
         }
 
         .login-error {
-            border: 1px solid #E7B9B5;
-            background: #FFF0EE;
-            color: #8F3434;
+            border: 1px solid var(--color-danger);
+            background: var(--color-danger-soft);
+            color: var(--color-danger);
         }
 
         .login-success {
-            border: 1px solid #C6D8C6;
-            background: #EEF5EC;
-            color: #355A3B;
+            border: 1px solid var(--color-success);
+            background: var(--color-success-soft);
+            color: var(--color-success);
         }
 
         .login-error.visible,
@@ -184,11 +211,11 @@
 
         .login-submit {
             width: 100%;
-            min-height: 52px;
+            min-height: 50px;
         }
 
         .login-switch {
-            margin-top: 27px;
+            margin-top: 24px;
             text-align: center;
             font-size: 0.9rem;
         }
@@ -203,10 +230,12 @@
         }
 
         .login-disclaimer {
-            margin-top: 25px;
+            margin-top: 18px;
+            margin-bottom: 0;
             font-size: 0.76rem;
-            line-height: 1.8;
+            line-height: 1.7;
             text-align: center;
+            color: var(--color-text-subtle);
         }
 
         @media (max-width: 850px) {
@@ -220,7 +249,11 @@
 
             .login-form-side {
                 min-height: 100vh;
-                padding: 38px 22px;
+                padding: 28px 18px;
+            }
+
+            .login-form-container {
+                padding: 28px 22px;
             }
 
             .login-mobile-brand {
@@ -237,8 +270,15 @@
         <section class="login-story" aria-label="Welcome to RootLearn">
 
             <a href="../index.html" class="brand">
-                <span class="brand-mark" aria-hidden="true">R</span>
-                <span>rootlearn</span>
+                <span class="brand-mark is-svg" aria-hidden="true">
+                    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 10C14 10 10.5 6.5 5 7.2V20.5C10.5 19.8 14 23 14 23C14 23 17.5 19.8 23 20.5V7.2C17.5 6.5 14 10 14 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity="0.14"/>
+                        <path d="M14 10V23" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                        <path d="M14 8.5C14 5.8 16.5 4 19 4.5C18.5 7 16.3 8.5 14 8.5Z" fill="var(--color-botanical)"/>
+                        <path d="M14 9C14 6.4 11.7 4.6 9.3 5C9.8 7.5 11.8 9 14 9Z" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span>RootLearn</span>
             </a>
 
             <div class="login-story-content">
@@ -253,7 +293,7 @@
                 <p>
                     Pick up where you left off, revisit the concepts
                     that matter, and keep building a stronger
-                    foundation in Python.
+                    foundation at your own pace.
                 </p>
 
                 <div class="login-quote">
@@ -273,14 +313,33 @@
 
         </section>
 
-
         <section class="login-form-side">
+
+            <div class="login-top-bar">
+                <button
+                    type="button"
+                    id="themeToggleBtn"
+                    class="theme-pill-toggle"
+                    aria-label="Toggle light and dark theme"
+                    aria-pressed="false"
+                >
+                    <span class="theme-pill-option" data-mode="light" aria-hidden="true">☀</span>
+                    <span class="theme-pill-option" data-mode="dark" aria-hidden="true">☾</span>
+                </button>
+            </div>
 
             <div class="login-form-container">
 
                 <a href="../index.html" class="brand login-mobile-brand">
-                    <span class="brand-mark" aria-hidden="true">R</span>
-                    <span>rootlearn</span>
+                    <span class="brand-mark is-svg" aria-hidden="true">
+                        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 10C14 10 10.5 6.5 5 7.2V20.5C10.5 19.8 14 23 14 23C14 23 17.5 19.8 23 20.5V7.2C17.5 6.5 14 10 14 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity="0.14"/>
+                            <path d="M14 10V23" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                            <path d="M14 8.5C14 5.8 16.5 4 19 4.5C18.5 7 16.3 8.5 14 8.5Z" fill="var(--color-botanical)"/>
+                            <path d="M14 9C14 6.4 11.7 4.6 9.3 5C9.8 7.5 11.8 9 14 9Z" fill="currentColor"/>
+                        </svg>
+                    </span>
+                    <span>RootLearn</span>
                 </a>
 
                 <span class="eyebrow">Your learning space</span>
@@ -323,7 +382,6 @@
                         >
                     </div>
 
-
                     <div class="login-field">
                         <label for="login-password">Password</label>
 
@@ -351,7 +409,6 @@
                         </div>
                     </div>
 
-
                     <button
                         class="button button-primary login-submit"
                         type="submit"
@@ -361,16 +418,13 @@
 
                 </form>
 
-
                 <p class="login-switch">
                     New to RootLearn?
                     <a href="register.html">Create an account</a>
                 </p>
 
                 <p class="login-disclaimer">
-                    Authentication is not connected yet.
-                    We'll implement secure login using Flask
-                    and the RootLearn database.
+                    Your progress, diagnostic gaps, and retests sync automatically with your RootLearn profile.
                 </p>
 
             </div>
@@ -379,7 +433,7 @@
 
     </main>
 
-<script>
+    <script>
         "use strict";
 
         const loginForm = document.getElementById("login-form");
@@ -449,8 +503,6 @@
             }
         });
     </script>
-   
-    <script src="../js/theme.js"></script>
 
 </body>
 </html>

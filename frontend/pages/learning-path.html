@@ -1,63 +1,78 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Explore your personalized Python learning path with RootLearn.">
-    <title>Python Learning Path | RootLearn</title>
+    <meta name="theme-color" content="#F8F4F8">
+    <title>Learning Path | RootLearn</title>
 
+    <script src="../js/theme.js"></script>
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/learning-path.css">
+    <link rel="stylesheet" href="../css/theme-pages.css">
 </head>
 
-<body class="learning-path-page">
+<body class="dashboard-body learning-path-page">
 
     <div class="dashboard-layout">
 
         <!-- Sidebar -->
         <aside class="dashboard-sidebar" id="dashboardSidebar">
-            <a href="../index.html" class="brand">
-                <span class="brand-mark">R</span>
-                <span>RootLearn</span>
+            <a href="../index.html" class="dashboard-brand">
+                <span class="brand-mark is-svg" aria-hidden="true">
+                    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 10C14 10 10.5 6.5 5 7.2V20.5C10.5 19.8 14 23 14 23C14 23 17.5 19.8 23 20.5V7.2C17.5 6.5 14 10 14 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity="0.14"/>
+                        <path d="M14 10V23" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                        <path d="M14 8.5C14 5.8 16.5 4 19 4.5C18.5 7 16.3 8.5 14 8.5Z" fill="var(--color-botanical)"/>
+                        <path d="M14 9C14 6.4 11.7 4.6 9.3 5C9.8 7.5 11.8 9 14 9Z" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span><strong>RootLearn</strong></span>
             </a>
 
-            <p class="sidebar-label">YOUR WORKSPACE</p>
-
             <nav class="sidebar-nav" aria-label="Main navigation">
-                <a href="dashboard.html" class="sidebar-link">
-                    <span>◫</span> Overview
+                <a href="/dashboard" class="sidebar-link">
+                    <span class="sidebar-icon" aria-hidden="true">⌂</span>
+                    <span>Dashboard</span>
                 </a>
 
-                <a href="learning-path.html"
-                   class="sidebar-link active"
-                   aria-current="page">
-                    <span>⌘</span> Learning path
+                <a href="/diagnostic" class="sidebar-link">
+                    <span class="sidebar-icon" aria-hidden="true">✓</span>
+                    <span>Diagnostic Test</span>
                 </a>
 
-                <a href="dashboard.html#learning-gaps" class="sidebar-link">
-                    <span>◎</span> Learning gaps
+                <a href="/learning-path" class="sidebar-link active" aria-current="page">
+                    <span class="sidebar-icon" aria-hidden="true">⌘</span>
+                    <span>Learning Path</span>
                 </a>
 
-                <a href="dashboard.html#progress" class="sidebar-link">
-                    <span>↗</span> My progress
+                <a href="/learning-resources" class="sidebar-link">
+                    <span class="sidebar-icon" aria-hidden="true">✧</span>
+                    <span>Resources</span>
                 </a>
 
-                <a href="dashboard.html#recent-activity" class="sidebar-link">
-                    <span>◷</span> Recent activity
+                <a href="/prerequisite-map" class="sidebar-link">
+                    <span class="sidebar-icon" aria-hidden="true">◎</span>
+                    <span>Prerequisites</span>
+                </a>
+
+                <a href="/retest" class="sidebar-link">
+                    <span class="sidebar-icon" aria-hidden="true">↻</span>
+                    <span>Retest</span>
                 </a>
             </nav>
 
             <div class="sidebar-bottom">
                 <div class="sidebar-note">
-                    <span class="sidebar-note-icon">✳</span>
+                    <span class="sidebar-note-icon">✦</span>
                     <h3>Small steps count.</h3>
                     <p>Build your understanding one concept at a time.</p>
                 </div>
 
-                <a href="../index.html" class="sidebar-link">
+                <a href="../index.html" class="sidebar-logout">
                     <span>↩</span> Back to home
                 </a>
             </div>
@@ -67,25 +82,40 @@
         <main class="dashboard-main learning-main">
 
             <header class="dashboard-topbar">
-                <button
-                    class="mobile-menu-button"
-                    id="mobileMenuButton"
-                    type="button"
-                    aria-label="Open navigation"
-                    aria-expanded="false">
-                    ☰
-                </button>
+                <div class="topbar-greeting-wrap">
+                    <button
+                        class="mobile-menu-button"
+                        id="mobileMenuButton"
+                        type="button"
+                        aria-label="Open navigation"
+                        aria-expanded="false">
+                        ☰
+                    </button>
 
-                <div class="breadcrumb">
-                    <span>My workspace</span>
-                    <span>/</span>
-                    <strong>Learning path</strong>
+                    <div class="breadcrumb">
+                        <span>My workspace</span>
+                        <span>/</span>
+                        <strong>Learning path</strong>
+                    </div>
                 </div>
 
-                <span class="course-pill">
-                    <span class="status-dot"></span>
-                    Python foundations
-                </span>
+                <div class="topbar-actions">
+                    <span class="course-pill">
+                        <span class="status-dot"></span>
+                        Python foundations
+                    </span>
+
+                    <button
+                        type="button"
+                        id="themeToggleBtn"
+                        class="theme-pill-toggle"
+                        aria-label="Toggle light and dark theme"
+                        aria-pressed="false"
+                    >
+                        <span class="theme-pill-option" data-mode="light" aria-hidden="true">☀</span>
+                        <span class="theme-pill-option" data-mode="dark" aria-hidden="true">☾</span>
+                    </button>
+                </div>
             </header>
 
             <!-- Page introduction -->
@@ -116,7 +146,7 @@
                     </div>
 
                     <div class="learning-art-card art-card-front">
-                        <span class="art-sparkle">✳</span>
+                        <span class="art-sparkle">✦</span>
                         <span class="art-code-label">PYTHON / 01</span>
                         <div class="art-code">
                             <span>name</span> <b>=</b> <em>"you"</em>
@@ -126,7 +156,7 @@
 
                     <span class="floating-dot dot-one"></span>
                     <span class="floating-dot dot-two"></span>
-                    <span class="floating-star">✳</span>
+                    <span class="floating-star">✦</span>
                 </div>
             </section>
 

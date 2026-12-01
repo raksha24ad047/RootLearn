@@ -2,23 +2,16 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <meta
-        name="description"
-        content="RootLearn helps students discover learning gaps, strengthen prerequisite concepts, and track their learning progress."
-    >
-
-    <meta name="theme-color" content="#FAF7F2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RootLearn helps students discover learning gaps, strengthen prerequisite concepts, and track their learning progress.">
+    <meta name="theme-color" content="#F8F4F8">
 
     <title>RootLearn — Understand What You Need to Learn</title>
 
+    <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme-pages.css">
 </head>
 
 <body>
@@ -28,8 +21,15 @@
         <nav class="navbar container" aria-label="Main navigation">
 
             <a href="index.html" class="brand" aria-label="RootLearn home">
-                <span class="brand-mark" aria-hidden="true">R</span>
-                <span>rootlearn</span>
+                <span class="brand-mark is-svg" aria-hidden="true">
+                    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 10C14 10 10.5 6.5 5 7.2V20.5C10.5 19.8 14 23 14 23C14 23 17.5 19.8 23 20.5V7.2C17.5 6.5 14 10 14 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity="0.14"/>
+                        <path d="M14 10V23" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                        <path d="M14 8.5C14 5.8 16.5 4 19 4.5C18.5 7 16.3 8.5 14 8.5Z" fill="var(--color-botanical)"/>
+                        <path d="M14 9C14 6.4 11.7 4.6 9.3 5C9.8 7.5 11.8 9 14 9Z" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span>RootLearn</span>
             </a>
 
             <div class="nav-links">
@@ -42,12 +42,12 @@
                 <button
                     type="button"
                     id="themeToggleBtn"
-                    class="theme-toggle"
+                    class="theme-pill-toggle"
                     aria-label="Toggle light and dark theme"
                     aria-pressed="false"
                 >
-                    <span id="themeToggleIcon" aria-hidden="true">☾</span>
-                    <span id="themeToggleText">Dark</span>
+                    <span class="theme-pill-option" data-mode="light" aria-hidden="true">☀</span>
+                    <span class="theme-pill-option" data-mode="dark" aria-hidden="true">☾</span>
                 </button>
 
                 <a href="pages/login.html" class="button button-secondary">
@@ -55,13 +55,12 @@
                 </a>
 
                 <a href="pages/register.html" class="button button-primary">
-                    Get started <span aria-hidden="true">↗</span>
+                    Get started <span aria-hidden="true">→</span>
                 </a>
             </div>
 
         </nav>
     </header>
-
 
     <main>
 
@@ -77,10 +76,8 @@
                     </span>
 
                     <h1>
-                        Find the gap.<br>
-                        <span class="hero-highlight">
-                            Build the foundation.
-                        </span>
+                        Your learning journey<br>
+                        in <span class="hero-highlight">Full Bloom.</span>
                     </h1>
 
                     <p class="hero-description">
@@ -91,26 +88,24 @@
                     </p>
 
                     <div class="hero-actions">
-                        <a href="#how-it-works" class="button button-primary">
-                            Explore how it works
+                        <a href="pages/dashboard.html" class="button button-primary">
+                            Explore Dashboard
                             <span aria-hidden="true">→</span>
                         </a>
 
-                        <a href="#features" class="button button-secondary">
-                            Discover the features
+                        <a href="#how-it-works" class="button button-secondary">
+                            How it works
                         </a>
                     </div>
 
                     <div class="hero-note">
-                        <span class="note-icon" aria-hidden="true">✳</span>
+                        <span class="note-icon" aria-hidden="true">✦</span>
                         <p>
-                            Learn at your pace. Strengthen what matters.
-                            See your progress.
+                            Assess • Learn • Retest • Track — at your own pace.
                         </p>
                     </div>
 
                 </div>
-
 
                 <!-- Illustrative learning journey card -->
                 <div class="hero-visual">
@@ -136,12 +131,10 @@
                             </span>
                         </div>
 
-
                         <div class="journey-status">
                             <span class="status-dot"></span>
                             <span>Example learning assessment</span>
                         </div>
-
 
                         <div class="journey-path">
 
@@ -149,25 +142,23 @@
                                 <span class="path-marker" aria-hidden="true">✓</span>
 
                                 <div class="path-copy">
-                                    <strong>Variables & data types</strong>
+                                    <strong>Variables &amp; data types</strong>
                                     <span>Foundation concepts</span>
                                 </div>
 
                                 <span class="path-tag">Review</span>
                             </div>
 
-
                             <div class="path-item needs-attention">
                                 <span class="path-marker" aria-hidden="true">!</span>
 
                                 <div class="path-copy">
-                                    <strong>Loops & conditions</strong>
+                                    <strong>Loops &amp; conditions</strong>
                                     <span>Practice recommended</span>
                                 </div>
 
                                 <span class="path-tag">Focus</span>
                             </div>
-
 
                             <div class="path-item upcoming">
                                 <span class="path-marker" aria-hidden="true">3</span>
@@ -182,9 +173,8 @@
 
                         </div>
 
-
                         <div class="learning-card-bottom">
-                            <span class="bottom-symbol" aria-hidden="true">✳</span>
+                            <span class="bottom-symbol" aria-hidden="true">✦</span>
 
                             <p>
                                 Understand the foundation before
@@ -208,7 +198,6 @@
 
         </section>
 
-
         <!-- How it works -->
         <section class="section how-section" id="how-it-works">
 
@@ -219,7 +208,7 @@
 
                     <h2>
                         From confusion<br>
-                        to understanding.
+                        to <span class="hero-highlight">understanding.</span>
                     </h2>
 
                     <p>
@@ -229,54 +218,42 @@
                     </p>
                 </div>
 
-
                 <div class="steps-grid">
 
                     <article class="step-card">
                         <span class="step-number">01</span>
                         <span class="step-icon" aria-hidden="true">◎</span>
-
                         <h3>Assess</h3>
-
                         <p>
                             Answer diagnostic questions to understand
                             your current knowledge.
                         </p>
                     </article>
 
-
                     <article class="step-card">
                         <span class="step-number">02</span>
                         <span class="step-icon" aria-hidden="true">⌕</span>
-
                         <h3>Diagnose</h3>
-
                         <p>
                             Identify weaker topics and the prerequisite
                             concepts connected to them.
                         </p>
                     </article>
 
-
                     <article class="step-card">
                         <span class="step-number">03</span>
-                        <span class="step-icon" aria-hidden="true">✳</span>
-
+                        <span class="step-icon" aria-hidden="true">✦</span>
                         <h3>Learn</h3>
-
                         <p>
                             Explore targeted study materials and
                             practice relevant concepts.
                         </p>
                     </article>
 
-
                     <article class="step-card">
                         <span class="step-number">04</span>
                         <span class="step-icon" aria-hidden="true">↗</span>
-
-                        <h3>Retest & track</h3>
-
+                        <h3>Retest &amp; track</h3>
                         <p>
                             Revisit the concepts and monitor your
                             improvement over time.
@@ -289,7 +266,6 @@
 
         </section>
 
-
         <!-- Features -->
         <section class="section features-section" id="features">
 
@@ -299,7 +275,7 @@
                     <span class="eyebrow">Designed around you</span>
 
                     <h2>
-                        More than a test score.
+                        More than a <span class="hero-highlight">test score.</span>
                     </h2>
 
                     <p>
@@ -307,7 +283,6 @@
                         It's to help you understand what to do next.
                     </p>
                 </div>
-
 
                 <div class="features-grid">
 
@@ -335,7 +310,6 @@
 
                     </article>
 
-
                     <article class="feature-card">
 
                         <span class="feature-icon" aria-hidden="true">✧</span>
@@ -351,7 +325,6 @@
                         </p>
 
                     </article>
-
 
                     <article class="feature-card">
 
@@ -375,13 +348,12 @@
 
         </section>
 
-
         <!-- Approach -->
         <section class="approach-section" id="approach">
 
             <div class="container approach-inner">
 
-                <span class="approach-symbol" aria-hidden="true">✳</span>
+                <span class="approach-symbol" aria-hidden="true">✦</span>
 
                 <div>
                     <span class="eyebrow">The RootLearn approach</span>
@@ -403,35 +375,35 @@
 
         </section>
 
-
         <!-- Final CTA -->
         <section class="final-cta">
 
-            <div class="container final-cta-inner">
+            <div class="container">
+                <div class="final-cta-inner">
 
-                <span class="eyebrow">Your next step starts here</span>
+                    <span class="eyebrow">Your next step starts here</span>
 
-                <h2>
-                    Build understanding,<br>
-                    one concept at a time.
-                </h2>
+                    <h2>
+                        Build understanding,<br>
+                        one concept at a time.
+                    </h2>
 
-                <p>
-                    Start by exploring how RootLearn turns
-                    learning gaps into a plan for improvement.
-                </p>
+                    <p>
+                        Start by exploring how RootLearn turns
+                        learning gaps into a plan for improvement.
+                    </p>
 
-                <a href="#how-it-works" class="button button-light">
-                    Explore the learning cycle
-                    <span aria-hidden="true">→</span>
-                </a>
+                    <a href="pages/register.html" class="button button-light">
+                        Begin your learning path
+                        <span aria-hidden="true">→</span>
+                    </a>
 
+                </div>
             </div>
 
         </section>
 
     </main>
-
 
     <!-- Footer -->
     <footer class="site-footer">
@@ -439,8 +411,15 @@
         <div class="container footer-content">
 
             <a href="index.html" class="brand">
-                <span class="brand-mark" aria-hidden="true">R</span>
-                <span>rootlearn</span>
+                <span class="brand-mark is-svg" aria-hidden="true">
+                    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 10C14 10 10.5 6.5 5 7.2V20.5C10.5 19.8 14 23 14 23C14 23 17.5 19.8 23 20.5V7.2C17.5 6.5 14 10 14 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity="0.14"/>
+                        <path d="M14 10V23" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                        <path d="M14 8.5C14 5.8 16.5 4 19 4.5C18.5 7 16.3 8.5 14 8.5Z" fill="var(--color-botanical)"/>
+                        <path d="M14 9C14 6.4 11.7 4.6 9.3 5C9.8 7.5 11.8 9 14 9Z" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span>RootLearn</span>
             </a>
 
             <p>
@@ -455,8 +434,6 @@
 
     </footer>
 
-
-    <script src="js/theme.js"></script>
     <script src="js/app.js"></script>
 
 </body>

@@ -1,0 +1,343 @@
+/* ==========================================================================
+   ROOTLEARN — SHARED VISUAL THEME, AMBIENT WAVES, GLASSMORPHISM & DARK MODE
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+html {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+}
+
+body {
+    position: relative;
+    min-height: 100vh;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+/* Flowing Botanical / Pastel Wave Canvas (Matches Reference Aesthetic) */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::before {
+    background:
+        radial-gradient(65% 55% at 88% 8%, var(--wave-lavender) 0%, transparent 65%),
+        radial-gradient(50% 45% at 12% 88%, var(--wave-lilac) 0%, transparent 62%),
+        radial-gradient(45% 40% at 72% 85%, var(--wave-sage) 0%, transparent 60%),
+        radial-gradient(40% 35% at 24% 18%, var(--wave-blush) 0%, transparent 60%);
+}
+
+body::after {
+    opacity: 0.92;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23C9A7DB' stop-opacity='0.22'/%3E%3Cstop offset='100%25' stop-color='%23E8D5EE' stop-opacity='0.04'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='100%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23B8C7B6' stop-opacity='0.20'/%3E%3Cstop offset='100%25' stop-color='%23D5C2E2' stop-opacity='0.06'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M900,-40 C1080,140 960,360 1220,420 C1380,456 1460,320 1500,240 L1500,-40 Z' fill='url(%23g1)'/%3E%3Cpath d='M-60,640 C220,560 320,760 620,730 C860,706 940,860 1220,940 L-60,940 Z' fill='url(%23g1)'/%3E%3Cpath d='M680,-20 C840,180 1160,120 1480,310 L1480,-20 Z' fill='url(%23g2)'/%3E%3Cpath d='M980,920 C1120,730 1310,670 1490,740 L1490,920 Z' fill='url(%23g2)'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] body::after {
+    opacity: 0.45;
+}
+
+/* Keep page content above ambient wave layers */
+body > header,
+body > main,
+body > footer,
+body > .dashboard-layout,
+body > .retest-wrap,
+body > .login-layout,
+body > .auth-page {
+    position: relative;
+    z-index: 1;
+}
+
+/* Editorial Serif Headings */
+h1, h2, .font-serif {
+    font-family: var(--font-heading);
+}
+
+/* Brand Mark with Open Book + Sprout SVG */
+.brand-mark,
+.brand-logo-svg {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.brand-mark.is-svg {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    background: var(--color-accent-soft);
+    color: var(--color-primary);
+    border: 1px solid var(--color-border-strong);
+    box-shadow: 0 4px 12px rgba(110, 74, 130, 0.08);
+}
+
+.brand-mark.is-svg svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* ==========================================================================
+   SIGNATURE SUN / MOON PILL THEME TOGGLE (Matches Reference Top-Right)
+   ========================================================================== */
+
+.theme-pill-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--shadow-soft);
+    cursor: pointer;
+    transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.theme-pill-toggle:hover {
+    transform: translateY(-1px);
+    border-color: var(--color-primary);
+}
+
+.theme-pill-option {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 14px;
+    line-height: 1;
+    color: var(--color-text-muted);
+    transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+[data-theme="light"] .theme-pill-option[data-mode="light"],
+:root:not([data-theme="dark"]) .theme-pill-option[data-mode="light"] {
+    background: var(--color-primary-gradient);
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(115, 79, 136, 0.28);
+}
+
+[data-theme="dark"] .theme-pill-option[data-mode="dark"] {
+    background: var(--color-primary-gradient);
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(164, 122, 196, 0.36);
+}
+
+/* Legacy single button compatibility */
+.theme-toggle {
+    background: var(--color-surface);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-text);
+}
+
+/* ==========================================================================
+   GLASS SURFACES, FORMS, SELECTS & DARK MODE HARMONIZATION
+   ========================================================================== */
+
+.glass-card {
+    background: var(--color-surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-soft);
+}
+
+select,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+textarea {
+    background: var(--color-surface-solid);
+    color: var(--color-text);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 12px;
+    font-family: var(--font-body);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+select:focus,
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+[data-theme="dark"] select option {
+    background: #1E1729;
+    color: #F4EEF8;
+}
+
+/* Topbars across secondary pages */
+.diagnostic-header,
+.library-header,
+.prerequisite-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 16px max(24px, calc((100% - 1200px) / 2));
+    background: var(--color-header-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 90;
+}
+
+.diagnostic-header .diagnostic-brand,
+.library-header .library-brand,
+.prerequisite-header .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+}
+
+.header-right-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface);
+    color: var(--color-primary);
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.back-link:hover {
+    background: var(--color-accent-soft);
+    transform: translateY(-1px);
+}
+
+/* Retest Page Glass Styling */
+.retest-wrap {
+    max-width: 900px;
+    margin: 34px auto;
+    padding: 0 22px 64px;
+}
+
+.retest-card {
+    background: var(--color-surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-soft);
+}
+
+.retest-card h3 {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 6px 0 14px;
+}
+
+.retest-topic-pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--color-accent-soft);
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+.retest-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    cursor: pointer;
+    background: var(--color-surface-warm);
+    color: var(--color-text);
+    transition: all var(--transition-fast);
+}
+
+.retest-option:hover {
+    border-color: var(--color-primary);
+    background: var(--color-accent-soft);
+    transform: translateY(-1px);
+}
+
+.retest-option input[type="radio"] {
+    accent-color: var(--color-primary);
+    width: 16px;
+    height: 16px;
+}
+
+.retest-result {
+    background: var(--color-success-soft);
+    border: 1px solid var(--color-success);
+    color: var(--color-text);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-top: 24px;
+    backdrop-filter: var(--glass-blur);
+}
+
+.retest-result h2 {
+    color: var(--color-success);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border-strong);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary-mid);
+}

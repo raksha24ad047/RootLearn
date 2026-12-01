@@ -1,13 +1,37 @@
 (function () {
     const STORAGE_KEY = "rootlearn_theme";
 
+    function getSavedTheme() {
+        try {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored === "dark" || stored === "light") return stored;
+        } catch (_) {}
+        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            return "dark";
+        }
+        return "light";
+    }
+
+    function updateMetaThemeColor(mode) {
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+            meta.setAttribute("content", mode === "dark" ? "#120E18" : "#F8F4F8");
+        }
+    }
+
     function updateToggleUI(theme) {
         const isDark = theme === "dark";
-        const btn = document.getElementById("themeToggleBtn");
+
+        document.querySelectorAll("#themeToggleBtn, [data-theme-toggle]").forEach((btn) => {
+            btn.setAttribute("aria-pressed", String(isDark));
+            btn.setAttribute(
+                "aria-label",
+                isDark ? "Switch to light theme" : "Switch to dark theme"
+            );
+        });
+
         const icon = document.getElementById("themeToggleIcon");
         const text = document.getElementById("themeToggleText");
-
-        if (btn) btn.setAttribute("aria-pressed", String(isDark));
         if (icon) icon.textContent = isDark ? "☀" : "☾";
         if (text) text.textContent = isDark ? "Light" : "Dark";
     }
@@ -21,17 +45,27 @@
         try {
             localStorage.setItem(STORAGE_KEY, mode);
         } catch (_) {}
+        updateMetaThemeColor(mode);
         updateToggleUI(mode);
+
+        try {
+            window.dispatchEvent(new CustomEvent("rootlearn:themechange", { detail: { theme: mode } }));
+        } catch (_) {}
     }
 
+    // Apply immediately to avoid flash of light theme
+    setTheme(getSavedTheme());
+
     function bindToggle() {
-        let saved = "light";
-        try {
-            saved = localStorage.getItem(STORAGE_KEY) || "light";
-        } catch (_) {}
-        setTheme(saved);
+        setTheme(getSavedTheme());
 
         document.addEventListener("click", function (event) {
+            const modeOption = event.target.closest("[data-set-theme]");
+            if (modeOption) {
+                setTheme(modeOption.getAttribute("data-set-theme"));
+                return;
+            }
+
             const btn = event.target.closest("#themeToggleBtn, [data-theme-toggle]");
             if (!btn) return;
             const current = document.documentElement.getAttribute("data-theme") || "light";
